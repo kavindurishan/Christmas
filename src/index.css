@@ -944,6 +944,97 @@ button {
   }
 }
 
+/* Snowflake Iris Intro Overlay */
+.intro-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  padding: 24px;
+  background: radial-gradient(circle at center, #7f1d1d 0%, #450a0a 62%, #240406 100%);
+  transition: opacity 0.45s ease;
+}
+
+.intro-overlay.intro-fading {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.intro-snowflake-iris {
+  color: #fff5f5;
+  filter: drop-shadow(0 0 22px rgba(252, 211, 77, 0.45));
+  animation: irisBloom 2.25s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes irisBloom {
+  0% {
+    transform: scale(0.35) rotate(0deg);
+    opacity: 0;
+  }
+  42% {
+    transform: scale(1.08) rotate(90deg);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(2.6) rotate(180deg);
+    opacity: 0;
+  }
+}
+
+.intro-caption {
+  text-align: center;
+  animation: introTextFade 0.8s ease 0.25s both;
+}
+
+.intro-title {
+  font-size: clamp(2rem, 6vw, 3.2rem);
+  color: #ffffff;
+  line-height: 1.1;
+}
+
+.intro-sub {
+  font-family: 'Cinzel', Georgia, serif;
+  font-size: 0.88rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #fde68a;
+  margin-top: 6px;
+}
+
+@keyframes introTextFade {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.intro-skip-btn {
+  position: fixed;
+  bottom: 22px;
+  right: 22px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+  font-size: 0.78rem;
+  font-weight: 700;
+  backdrop-filter: blur(8px);
+}
+
+.intro-skip-btn:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
 /* Print styles */
 @media print {
   body {

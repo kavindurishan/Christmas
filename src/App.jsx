@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { Mail } from 'lucide-react';
 import { Snowfall } from './components/Snowfall';
+import { IntroOverlay } from './components/IntroOverlay';
 import { HomePage } from './pages/HomePage';
 import { ShuttlePage } from './pages/ShuttlePage';
 import { DriverPresentPage } from './pages/DriverPresentPage';
@@ -11,6 +12,7 @@ export function App() {
 
   return (
     <BrowserRouter>
+      <IntroOverlay />
       <Snowfall />
       <main className="app-shell">
         <Routes>
