@@ -1126,10 +1126,10 @@ button {
 
 .keepsake-strip {
   display: flex;
-  gap: 16px;
+  gap: 12px;
   overflow-x: auto;
   scroll-snap-type: x mandatory;
-  padding: 10px max(12px, calc(50% - 160px)) 14px;
+  padding: 10px max(12px, calc(50% - 107.5px)) 14px;
   scrollbar-width: none;
   -ms-overflow-style: none;
 }
@@ -1139,11 +1139,55 @@ button {
 }
 
 .keepsake-strip-card {
-  flex: 0 0 320px;
+  flex: 0 0 215px;
+  height: 136px;
+  padding: 12px 13px 10px;
+  border-radius: 14px;
   scroll-snap-align: center;
-  opacity: 0.68;
-  transform: scale(0.96);
+  opacity: 0.65;
+  transform: scale(0.95);
   transition: transform 0.24s ease, opacity 0.24s ease, box-shadow 0.24s ease;
+}
+
+.keepsake-strip-card .wish-card-top {
+  margin-bottom: 7px;
+  gap: 6px;
+}
+
+.keepsake-strip-card .wish-recipient {
+  font-size: 0.62rem;
+  padding: 3px 8px;
+}
+
+.keepsake-strip-card .wish-ornament-badge {
+  width: 24px;
+  height: 24px;
+  font-size: 0.88rem;
+}
+
+.keepsake-strip-card .wish-message {
+  font-size: 0.78rem;
+  line-height: 1.38;
+  margin: 0 0 6px;
+  -webkit-line-clamp: 2;
+}
+
+.keepsake-strip-card .wish-footer {
+  padding-top: 7px;
+}
+
+.keepsake-strip-card .wish-author-avatar {
+  width: 22px;
+  height: 22px;
+  font-size: 0.68rem;
+}
+
+.keepsake-strip-card .wish-author {
+  font-size: 0.74rem;
+}
+
+.keepsake-strip-card .wish-batch {
+  font-size: 0.64rem;
 }
 
 .keepsake-strip-card:hover {
@@ -1152,19 +1196,20 @@ button {
 
 .keepsake-strip-card.active {
   opacity: 1;
-  transform: scale(1.02);
+  transform: scale(1.03);
   box-shadow:
-    0 0 0 2.5px var(--gold),
-    0 18px 36px rgba(36, 4, 6, 0.52);
+    0 0 0 2px var(--gold),
+    0 12px 24px rgba(36, 4, 6, 0.45);
 }
 
 @media (max-width: 600px) {
   .keepsake-strip {
-    padding: 10px 7.5% 14px;
+    padding: 10px 16% 14px;
   }
 
   .keepsake-strip-card {
-    flex: 0 0 85%;
+    flex: 0 0 68%;
+    height: 132px;
   }
 }
 
