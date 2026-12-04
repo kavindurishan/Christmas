@@ -84,7 +84,7 @@ export function HomePage() {
 
       <div className="home-showcase">
         <aside className="tree-frameless">
-          <div style={{ fontWeight: 800, color: 'var(--red-dark)', marginBottom: 6 }}>
+          <div style={{ fontWeight: 800, color: 'var(--gold)', marginBottom: 6 }}>
             🎄 All-Shuttle Christmas Tree ({allWishes.length} Wishes)
           </div>
           <ChristmasTree

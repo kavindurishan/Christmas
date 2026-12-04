@@ -123,7 +123,7 @@ export function ShuttlePage() {
       <div className="shuttle-workspace">
         <aside className="tree-frameless">
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8, padding: '0 8px' }}>
-            <span style={{ fontWeight: 800, color: 'var(--red-dark)' }}>
+            <span style={{ fontWeight: 800, color: 'var(--gold)' }}>
               🎄 {wishes.length} Wishes on the Tree
             </span>
             <button
