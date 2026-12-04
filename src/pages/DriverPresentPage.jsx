@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { ArrowLeft, ChevronLeft, ChevronRight, Pause, Play, Printer } from 'lucide-react';
+import { ArrowLeft, ChevronLeft, ChevronRight, Printer } from 'lucide-react';
 import { ORNAMENTS, SHUTTLES } from '../data/shuttles';
 
 export function DriverPresentPage() {
@@ -9,7 +9,6 @@ export function DriverPresentPage() {
 
   const [wishes, setWishes] = useState([]);
   const [index, setIndex] = useState(0);
-  const [autoPlay, setAutoPlay] = useState(true);
 
   useEffect(() => {
     fetch(`/api/wishes/${shuttle.id}`)
@@ -21,13 +20,24 @@ export function DriverPresentPage() {
       .catch(() => {});
   }, [shuttle.id]);
 
+  const handlePrev = () => {
+    if (wishes.length <= 1) return;
+    setIndex((i) => (i - 1 + wishes.length) % wishes.length);
+  };
+
+  const handleNext = () => {
+    if (wishes.length <= 1) return;
+    setIndex((i) => (i + 1) % wishes.length);
+  };
+
   useEffect(() => {
-    if (!autoPlay || wishes.length <= 1) return;
-    const timer = setInterval(() => {
-      setIndex((i) => (i + 1) % wishes.length);
-    }, 5000);
-    return () => clearInterval(timer);
-  }, [autoPlay, wishes.length]);
+    function onKeyDown(e) {
+      if (e.key === 'ArrowLeft') handlePrev();
+      if (e.key === 'ArrowRight') handleNext();
+    }
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [wishes.length]);
 
   const current = wishes[index];
   const emoji = current
@@ -42,14 +52,6 @@ export function DriverPresentPage() {
           <span>Back to {shuttle.name}</span>
         </Link>
         <div className="nav-actions">
-          <button
-            type="button"
-            className="btn btn-ghost"
-            onClick={() => setAutoPlay((p) => !p)}
-          >
-            {autoPlay ? <Pause size={17} /> : <Play size={17} />}
-            <span>{autoPlay ? 'Pause Slideshow' : 'Auto Play'}</span>
-          </button>
           <button
             type="button"
             className="btn btn-gold"
@@ -80,35 +82,29 @@ export function DriverPresentPage() {
             — {current.author} {current.batch ? `(${current.batch})` : ''}
           </div>
 
-          <div
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              gap: 14,
-              marginTop: 26,
-            }}
-          >
+          <div className="present-nav">
             <button
               type="button"
-              className="btn btn-ghost"
-              onClick={() =>
-                setIndex((i) => (i - 1 + wishes.length) % wishes.length)
-              }
+              className="present-arrow-btn"
+              onClick={handlePrev}
+              disabled={wishes.length <= 1}
+              aria-label="Previous wish"
             >
-              <ChevronLeft size={18} />
+              <ChevronLeft size={20} />
               <span>Prev</span>
             </button>
-            <span style={{ color: 'var(--text-muted)', fontSize: '0.9rem' }}>
+            <span className="present-counter">
               {index + 1} / {wishes.length}
             </span>
             <button
               type="button"
-              className="btn btn-ghost"
-              onClick={() => setIndex((i) => (i + 1) % wishes.length)}
+              className="present-arrow-btn"
+              onClick={handleNext}
+              disabled={wishes.length <= 1}
+              aria-label="Next wish"
             >
               <span>Next</span>
-              <ChevronRight size={18} />
+              <ChevronRight size={20} />
             </button>
           </div>
         </div>
