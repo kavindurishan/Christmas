@@ -83,9 +83,9 @@ export function HomePage() {
       </section>
 
       <div className="home-showcase">
-        <aside className="tree-panel">
+        <aside className="tree-frameless">
           <div style={{ fontWeight: 800, color: 'var(--red-dark)', marginBottom: 6 }}>
-            🎄 All-Shuttle Christmas Tree ({allWishes.length})
+            🎄 All-Shuttle Christmas Tree ({allWishes.length} Wishes)
           </div>
           <ChristmasTree
             wishes={allWishes}
@@ -93,7 +93,7 @@ export function HomePage() {
             onSelectWish={(wish) => setSelectedWish(wish)}
           />
           <p className="tree-panel-hint">
-            Tap any ornament or shuttle tag on the tree to read the wish!
+            Tap any wish tag on the tree to read the message!
           </p>
         </aside>
 

@@ -410,6 +410,62 @@ button {
   }
 }
 
+.tree-frameless {
+  position: relative;
+  text-align: center;
+  padding: 4px 0 8px;
+}
+
+.tree-stage {
+  position: relative;
+  width: 100%;
+  max-width: 440px;
+  margin: 0 auto;
+}
+
+.tree-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  mix-blend-mode: multiply;
+  user-select: none;
+  pointer-events: none;
+}
+
+.tree-wish-pin {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.94);
+  border: 1.5px solid var(--red-primary);
+  color: var(--text-main);
+  font-size: 0.72rem;
+  font-weight: 800;
+  box-shadow: 0 4px 14px rgba(153, 27, 27, 0.28), 0 0 12px rgba(251, 191, 36, 0.45);
+  transition: transform 0.16s ease, z-index 0.16s ease, background 0.16s ease;
+  z-index: 5;
+  white-space: nowrap;
+}
+
+.tree-wish-pin:hover {
+  transform: translate(-50%, -55%) scale(1.14);
+  background: #ffffff;
+  z-index: 20;
+}
+
+.tree-pin-shuttle {
+  padding: 1px 5px;
+  border-radius: 999px;
+  background: var(--red-primary);
+  color: #ffffff;
+  font-size: 0.62rem;
+  font-weight: 800;
+}
+
 .tree-panel {
   position: relative;
   padding: 22px 18px 20px;

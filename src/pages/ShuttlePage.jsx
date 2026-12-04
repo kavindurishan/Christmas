@@ -121,9 +121,9 @@ export function ShuttlePage() {
       </section>
 
       <div className="shuttle-workspace">
-        <aside className="tree-panel">
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8 }}>
-            <span style={{ fontWeight: 700, color: 'var(--gold)' }}>
+        <aside className="tree-frameless">
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8, padding: '0 8px' }}>
+            <span style={{ fontWeight: 800, color: 'var(--red-dark)' }}>
               🎄 {wishes.length} Wishes on the Tree
             </span>
             <button
@@ -142,7 +142,7 @@ export function ShuttlePage() {
           />
 
           <p className="tree-panel-hint">
-            Tap any ornament on the tree to read the student&apos;s wish!
+            Tap any wish tag on the tree to read the student&apos;s wish!
           </p>
         </aside>
 
