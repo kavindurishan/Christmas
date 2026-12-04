@@ -335,28 +335,15 @@ button {
   opacity: 0.8;
 }
 
-/* Full-Screen Edge-to-Edge Hero Banner */
+/* Full-Screen Hero Stage (No flat wallpaper, uses 3D character + snow hills) */
 .hero-stage {
   position: relative;
   width: 100%;
-  min-height: 92vh;
+  min-height: 88vh;
   display: flex;
   align-items: center;
-  padding: 64px 0;
-  background:
-    linear-gradient(90deg, rgba(5, 15, 36, 0.96) 0%, rgba(5, 15, 36, 0.86) 36%, rgba(5, 15, 36, 0.14) 70%, rgba(5, 15, 36, 0) 100%),
-    linear-gradient(180deg, rgba(5, 15, 36, 0) 70%, rgba(5, 15, 36, 1) 100%),
-    url('/hero-scene.jpg') right center / cover no-repeat;
-}
-
-@media (max-width: 760px) {
-  .hero-stage {
-    min-height: 82vh;
-    padding: 48px 0;
-    background:
-      linear-gradient(180deg, rgba(5, 15, 36, 0.84) 0%, rgba(5, 15, 36, 0.68) 55%, rgba(5, 15, 36, 1) 100%),
-      url('/hero-scene.jpg') 72% center / cover no-repeat;
-  }
+  padding: 56px 0 84px;
+  overflow: hidden;
 }
 
 .hero-stage-inner {
@@ -364,6 +351,47 @@ button {
   max-width: 1240px;
   margin: 0 auto;
   padding: 0 28px;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 32px;
+  align-items: center;
+}
+
+@media (min-width: 880px) {
+  .hero-stage-inner {
+    grid-template-columns: 1.08fr 0.92fr;
+  }
+}
+
+.hero-character-wrap {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.character-blend {
+  width: 100%;
+  max-width: 410px;
+  height: auto;
+  mix-blend-mode: lighten;
+  -webkit-mask-image: radial-gradient(ellipse 72% 74% at 50% 50%, #000 54%, transparent 96%);
+  mask-image: radial-gradient(ellipse 72% 74% at 50% 50%, #000 54%, transparent 96%);
+  user-select: none;
+  pointer-events: none;
+}
+
+.santa-showcase {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 28px;
+  align-items: center;
+  margin-top: 36px;
+}
+
+@media (min-width: 880px) {
+  .santa-showcase {
+    grid-template-columns: 1.1fr 0.9fr;
+  }
 }
 
 .hero-stage-content {

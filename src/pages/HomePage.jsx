@@ -82,7 +82,7 @@ export function HomePage() {
 
   return (
     <div>
-      {/* Full-Screen Edge-to-Edge Hero Banner */}
+      {/* Full-Screen Hero with 3D Snowman Character */}
       <section className="hero-stage">
         <div className="hero-stage-inner">
           <div className="hero-stage-content">
@@ -110,6 +110,14 @@ export function HomePage() {
                 <span>Wish Tree ({stats.total.count})</span>
               </a>
             </div>
+          </div>
+
+          <div className="hero-character-wrap">
+            <img
+              src="/char-snowman.jpg"
+              alt="Christmas Snowman"
+              className="character-blend"
+            />
           </div>
         </div>
       </section>
@@ -220,6 +228,36 @@ export function HomePage() {
               </Link>
             );
           })}
+        </div>
+
+        {/* 3D Waving Santa Showcase */}
+        <div className="santa-showcase">
+          <div>
+            <div className="eyebrow">For Our Shuttle Drivers</div>
+            <h3 className="section-title festive-font" style={{ fontSize: '2.2rem' }}>
+              Make Their <span className="text-gold">Christmas</span> Unforgettable
+            </h3>
+            <p className="section-desc">
+              Every wish you hang is saved for your shuttle&apos;s Driver Uncle
+              and Helper so we can present all the messages together on the
+              final ride before the holidays.
+            </p>
+            <button
+              type="button"
+              className="btn btn-gold"
+              onClick={() => setShowShuttlePicker(true)}
+            >
+              <span>Send Your Wish Now</span>
+              <ArrowRight size={16} />
+            </button>
+          </div>
+          <div className="hero-character-wrap">
+            <img
+              src="/char-santa.jpg"
+              alt="Santa Claus waving with gifts"
+              className="character-blend"
+            />
+          </div>
         </div>
       </section>
 
