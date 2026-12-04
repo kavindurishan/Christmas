@@ -11,11 +11,17 @@ export function DriverPresentPage() {
   const [index, setIndex] = useState(0);
   const stripRef = useRef(null);
 
-  const scrollStrip = (dir) => {
-    if (!stripRef.current) return;
-    const step = Math.max(260, Math.round(stripRef.current.clientWidth * 0.75));
-    stripRef.current.scrollBy({ left: dir * step, behavior: 'smooth' });
-  };
+  useEffect(() => {
+    const strip = stripRef.current;
+    const activeCard = strip?.children?.[index];
+    if (!strip || !activeCard) return;
+    const targetLeft =
+      activeCard.offsetLeft - (strip.clientWidth - activeCard.offsetWidth) / 2;
+    strip.scrollTo({
+      left: Math.max(0, targetLeft),
+      behavior: 'smooth',
+    });
+  }, [index, wishes.length]);
 
   useEffect(() => {
     fetch(`/api/wishes/${shuttle.id}`)
@@ -145,16 +151,18 @@ export function DriverPresentPage() {
               <button
                 type="button"
                 className="strip-arrow-btn"
-                onClick={() => scrollStrip(-1)}
-                aria-label="Scroll wishes left"
+                onClick={handlePrev}
+                disabled={wishes.length <= 1}
+                aria-label="Previous wish"
               >
                 <ChevronLeft size={18} />
               </button>
               <button
                 type="button"
                 className="strip-arrow-btn"
-                onClick={() => scrollStrip(1)}
-                aria-label="Scroll wishes right"
+                onClick={handleNext}
+                disabled={wishes.length <= 1}
+                aria-label="Next wish"
               >
                 <ChevronRight size={18} />
               </button>
