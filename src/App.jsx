@@ -136,79 +136,91 @@ export function App() {
                   </div>
                 </div>
 
-                {/* WhatsApp CTA */}
-                <a
-                  href="https://wa.me/94778277802"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn"
-                  style={{
-                    width: '100%',
-                    background: '#059669',
-                    color: '#ffffff',
-                    borderRadius: 14,
-                    padding: '13px 16px',
-                    fontSize: '0.94rem',
-                    marginBottom: 12,
-                    boxShadow: '0 8px 20px rgba(5, 150, 105, 0.25)',
-                  }}
-                >
-                  <MessageCircle size={18} />
-                  <span>WhatsApp (+94 77 827 7802)</span>
-                </a>
-
-                {/* Email Box */}
-                <a
-                  href="mailto:krmgroup.sl@gmail.com"
+                {/* Compact Single Row: Email + WhatsApp Icon */}
+                <div
                   style={{
                     display: 'flex',
-                    alignItems: 'center',
-                    gap: 12,
-                    padding: '12px 14px',
-                    borderRadius: 14,
-                    background: '#f8fafc',
-                    border: '1px solid #e2e8f0',
+                    alignItems: 'stretch',
+                    gap: 10,
                     marginBottom: 18,
                   }}
                 >
-                  <span
+                  <a
+                    href="mailto:krmgroup.sl@gmail.com"
                     style={{
-                      width: 36,
-                      height: 36,
-                      borderRadius: 10,
-                      background: '#e0f2fe',
-                      color: '#0284c7',
+                      flex: 1,
+                      minWidth: 0,
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: 10,
+                      padding: '10px 12px',
+                      borderRadius: 13,
+                      background: '#f8fafc',
+                      border: '1px solid #e2e8f0',
+                    }}
+                  >
+                    <span
+                      style={{
+                        width: 32,
+                        height: 32,
+                        borderRadius: 9,
+                        background: '#e0f2fe',
+                        color: '#0284c7',
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        flexShrink: 0,
+                      }}
+                    >
+                      <Mail size={16} />
+                    </span>
+                    <div style={{ minWidth: 0 }}>
+                      <div
+                        style={{
+                          fontSize: '0.64rem',
+                          fontWeight: 800,
+                          letterSpacing: '0.06em',
+                          color: '#64748b',
+                        }}
+                      >
+                        EMAIL
+                      </div>
+                      <div
+                        style={{
+                          fontSize: '0.84rem',
+                          fontWeight: 700,
+                          color: '#0f172a',
+                          whiteSpace: 'nowrap',
+                          overflow: 'hidden',
+                          textOverflow: 'ellipsis',
+                        }}
+                      >
+                        krmgroup.sl@gmail.com
+                      </div>
+                    </div>
+                  </a>
+
+                  <a
+                    href="https://wa.me/94778277802"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Message on WhatsApp"
+                    title="Message on WhatsApp"
+                    style={{
+                      width: 52,
+                      borderRadius: 13,
+                      background: '#059669',
+                      color: '#ffffff',
                       display: 'inline-flex',
                       alignItems: 'center',
                       justifyContent: 'center',
                       flexShrink: 0,
+                      boxShadow: '0 6px 16px rgba(5, 150, 105, 0.28)',
                     }}
                   >
-                    <Mail size={17} />
-                  </span>
-                  <div style={{ minWidth: 0 }}>
-                    <div
-                      style={{
-                        fontSize: '0.68rem',
-                        fontWeight: 800,
-                        letterSpacing: '0.06em',
-                        color: '#64748b',
-                      }}
-                    >
-                      EMAIL
-                    </div>
-                    <div
-                      style={{
-                        fontSize: '0.9rem',
-                        fontWeight: 700,
-                        color: '#0f172a',
-                        wordBreak: 'break-all',
-                      }}
-                    >
-                      krmgroup.sl@gmail.com
-                    </div>
-                  </div>
-                </a>
+                    <MessageCircle size={22} />
+                  </a>
+                </div>
 
                 {/* Modal Footer */}
                 <div
