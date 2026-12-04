@@ -1,7 +1,20 @@
 import React, { useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
-import { ArrowLeft, ChevronLeft, ChevronRight, Plus, Presentation, Sparkles } from 'lucide-react';
-import { CARD_COLORS, ORNAMENTS, SHUTTLES } from '../data/shuttles';
+import {
+  ArrowLeft,
+  Bell,
+  ChevronLeft,
+  ChevronRight,
+  Gift,
+  Heart,
+  Plus,
+  Presentation,
+  Snowflake,
+  Sparkles,
+  Star,
+  TreePine,
+} from 'lucide-react';
+import { CARD_COLORS, SHUTTLES } from '../data/shuttles';
 import { ChristmasTree } from '../components/ChristmasTree';
 import { WishModal } from '../components/WishModal';
 import { WishDetailModal } from '../components/WishDetailModal';
@@ -73,7 +86,23 @@ export function ShuttlePage() {
     (safePage + 1) * CARDS_PER_PAGE
   );
 
-  const getEmoji = (id) => ORNAMENTS.find((o) => o.id === id)?.emoji || '🎄';
+  const renderOrnamentIcon = (id) => {
+    const props = { size: 15, strokeWidth: 1.8 };
+    switch (id) {
+      case 'star':
+        return <Star {...props} />;
+      case 'bell':
+        return <Bell {...props} />;
+      case 'gift':
+        return <Gift {...props} />;
+      case 'snowflake':
+        return <Snowflake {...props} />;
+      case 'santa':
+        return <Sparkles {...props} />;
+      default:
+        return <TreePine {...props} />;
+    }
+  };
   const getCardTheme = (id) =>
     CARD_COLORS.find((c) => c.id === id) || CARD_COLORS[1];
 
@@ -190,7 +219,6 @@ export function ShuttlePage() {
               <div className={`wishes-list ${totalPages > 1 ? 'has-pagination' : ''}`}>
                 {visibleWishes.map((wish) => {
                   const theme = getCardTheme(wish.color);
-                  const initial = (wish.author || 'A').trim().charAt(0).toUpperCase();
                   return (
                     <article
                       key={wish.id}
@@ -203,25 +231,20 @@ export function ShuttlePage() {
                     >
                       <div className="wish-card-body">
                         <div className="wish-card-top">
-                          <span className="wish-recipient">To: {wish.recipient}</span>
+                          <span className="wish-recipient">{wish.recipient}</span>
                           <span className="wish-ornament-badge" aria-hidden="true">
-                            {getEmoji(wish.ornament)}
+                            {renderOrnamentIcon(wish.ornament)}
                           </span>
                         </div>
-                        <p className="wish-message">{wish.message}</p>
+                        <p className="wish-message">“{wish.message}”</p>
                       </div>
 
                       <div className="wish-footer">
-                        <div className="wish-author-wrap">
-                          <span className="wish-author-avatar" aria-hidden="true">
-                            {initial}
-                          </span>
-                          <div>
-                            <div className="wish-author">{wish.author}</div>
-                            {wish.batch && (
-                              <div className="wish-batch">{wish.batch}</div>
-                            )}
-                          </div>
+                        <div>
+                          <div className="wish-author">{wish.author}</div>
+                          {wish.batch && (
+                            <div className="wish-batch">{wish.batch}</div>
+                          )}
                         </div>
                         <div className="react-group">
                           <button
@@ -232,7 +255,8 @@ export function ShuttlePage() {
                               handleReact(wish.id, 'heart');
                             }}
                           >
-                            ❤️ <span>{wish.reactions?.heart || 0}</span>
+                            <Heart size={13} strokeWidth={2} className="react-icon-heart" />
+                            <span>{wish.reactions?.heart || 0}</span>
                           </button>
                           <button
                             type="button"
@@ -242,7 +266,8 @@ export function ShuttlePage() {
                               handleReact(wish.id, 'tree');
                             }}
                           >
-                            🎄 <span>{wish.reactions?.tree || 0}</span>
+                            <TreePine size={13} strokeWidth={2} className="react-icon-tree" />
+                            <span>{wish.reactions?.tree || 0}</span>
                           </button>
                         </div>
                       </div>
