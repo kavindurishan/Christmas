@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { TreePine, ArrowRight } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { SHUTTLES } from '../data/shuttles';
 
 function getChristmasCountdownParts() {
@@ -138,7 +138,16 @@ export function HomePage() {
               </div>
 
               <div className="btn btn-primary" style={{ width: '100%' }}>
-                <TreePine size={18} />
+                <img
+                  src="/button-tree.png"
+                  alt=""
+                  style={{
+                    width: 20,
+                    height: 20,
+                    objectFit: 'contain',
+                    filter: 'brightness(0) invert(1)',
+                  }}
+                />
                 <span>Open {shuttle.name} Tree</span>
                 <ArrowRight size={17} />
               </div>
