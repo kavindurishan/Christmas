@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import React, { useEffect, useState } from 'react';
+import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { Mail } from 'lucide-react';
 import { Snowfall } from './components/Snowfall';
 import { IntroOverlay } from './components/IntroOverlay';
@@ -7,11 +7,22 @@ import { HomePage } from './pages/HomePage';
 import { ShuttlePage } from './pages/ShuttlePage';
 import { DriverPresentPage } from './pages/DriverPresentPage';
 
+function ScrollToTop() {
+  const { pathname } = useLocation();
+
+  useEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+  }, [pathname]);
+
+  return null;
+}
+
 export function App() {
   const [showKrmModal, setShowKrmModal] = useState(false);
 
   return (
     <BrowserRouter>
+      <ScrollToTop />
       <IntroOverlay />
       <Snowfall />
       <main className="app-shell">

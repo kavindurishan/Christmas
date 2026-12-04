@@ -63,35 +63,16 @@ export function ShuttlePage() {
         );
 
   const getEmoji = (id) => ORNAMENTS.find((o) => o.id === id)?.emoji || '🎄';
-  const getBorderColor = (id) =>
-    CARD_COLORS.find((c) => c.id === id)?.border || '#f5c451';
+  const getCardTheme = (id) =>
+    CARD_COLORS.find((c) => c.id === id) || CARD_COLORS[1];
 
   return (
     <div>
       <header className="topbar">
-        <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
-          <Link to="/" className="btn btn-ghost">
-            <ArrowLeft size={17} />
-            <span>All Shuttles</span>
-          </Link>
-
-          <div className="shuttle-switcher">
-            <button
-              type="button"
-              className={`switch-tab ${shuttle.id === 'panadura' ? 'active' : ''}`}
-              onClick={() => navigate('/shuttle/panadura')}
-            >
-              Panadura
-            </button>
-            <button
-              type="button"
-              className={`switch-tab ${shuttle.id === 'negombo' ? 'active' : ''}`}
-              onClick={() => navigate('/shuttle/negombo')}
-            >
-              Negombo
-            </button>
-          </div>
-        </div>
+        <Link to="/" className="btn btn-ghost">
+          <ArrowLeft size={17} />
+          <span>All Shuttles</span>
+        </Link>
 
         <div className="nav-actions">
           <Link to={`/shuttle/${shuttle.id}/present`} className="btn btn-ghost">
@@ -192,48 +173,60 @@ export function ShuttlePage() {
             </div>
           ) : (
             <div className="wishes-list">
-              {filteredWishes.map((wish) => (
-                <article
-                  key={wish.id}
-                  className="wish-card"
-                  style={{ borderTopColor: getBorderColor(wish.color) }}
-                >
-                  <div>
-                    <div className="wish-card-top">
-                      <span className="wish-recipient">To: {wish.recipient}</span>
-                      <span className="wish-ornament-badge">
-                        {getEmoji(wish.ornament)}
-                      </span>
+              {filteredWishes.map((wish) => {
+                const theme = getCardTheme(wish.color);
+                const initial = (wish.author || 'A').trim().charAt(0).toUpperCase();
+                return (
+                  <article
+                    key={wish.id}
+                    className="wish-card"
+                    style={{
+                      '--card-accent': theme.hex,
+                      '--card-border': theme.border,
+                    }}
+                  >
+                    <div className="wish-card-body">
+                      <div className="wish-card-top">
+                        <span className="wish-recipient">To: {wish.recipient}</span>
+                        <span className="wish-ornament-badge" aria-hidden="true">
+                          {getEmoji(wish.ornament)}
+                        </span>
+                      </div>
+                      <p className="wish-message">{wish.message}</p>
                     </div>
-                    <p className="wish-message">{wish.message}</p>
-                  </div>
 
-                  <div className="wish-footer">
-                    <div>
-                      <div className="wish-author">{wish.author}</div>
-                      {wish.batch && (
-                        <div className="wish-batch">{wish.batch}</div>
-                      )}
+                    <div className="wish-footer">
+                      <div className="wish-author-wrap">
+                        <span className="wish-author-avatar" aria-hidden="true">
+                          {initial}
+                        </span>
+                        <div>
+                          <div className="wish-author">{wish.author}</div>
+                          {wish.batch && (
+                            <div className="wish-batch">{wish.batch}</div>
+                          )}
+                        </div>
+                      </div>
+                      <div className="react-group">
+                        <button
+                          type="button"
+                          className="react-btn"
+                          onClick={() => handleReact(wish.id, 'heart')}
+                        >
+                          ❤️ <span>{wish.reactions?.heart || 0}</span>
+                        </button>
+                        <button
+                          type="button"
+                          className="react-btn"
+                          onClick={() => handleReact(wish.id, 'tree')}
+                        >
+                          🎄 <span>{wish.reactions?.tree || 0}</span>
+                        </button>
+                      </div>
                     </div>
-                    <div className="react-group">
-                      <button
-                        type="button"
-                        className="react-btn"
-                        onClick={() => handleReact(wish.id, 'heart')}
-                      >
-                        ❤️ {wish.reactions?.heart || 0}
-                      </button>
-                      <button
-                        type="button"
-                        className="react-btn"
-                        onClick={() => handleReact(wish.id, 'tree')}
-                      >
-                        🎄 {wish.reactions?.tree || 0}
-                      </button>
-                    </div>
-                  </div>
-                </article>
-              ))}
+                  </article>
+                );
+              })}
             </div>
           )}
         </section>
