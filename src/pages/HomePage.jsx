@@ -102,7 +102,7 @@ export function HomePage() {
         <div className="hero-subbrand">SLIIT Shuttles Christmas 2026</div>
         <p>
           Select your shuttle below to hang a Christmas wish on the tree for our{' '}
-          <strong>Driver Uncle, Helper &amp; Shuttle Friends</strong>.
+          <strong>Driver Uncle &amp; Shuttle Friends</strong>.
         </p>
       </section>
 
