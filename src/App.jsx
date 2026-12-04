@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
-import { Mail, MessageCircle } from 'lucide-react';
+import { Mail } from 'lucide-react';
 import { Snowfall } from './components/Snowfall';
 import { HomePage } from './pages/HomePage';
 import { ShuttlePage } from './pages/ShuttlePage';
@@ -91,64 +91,33 @@ export function App() {
                 <div
                   style={{
                     display: 'flex',
-                    alignItems: 'stretch',
-                    gap: 10,
-                    marginBottom: 18,
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    gap: 8,
+                    marginBottom: 16,
                   }}
                 >
                   <a
                     href="mailto:krmgroup.sl@gmail.com"
                     style={{
-                      flex: 1,
-                      minWidth: 0,
-                      display: 'flex',
+                      display: 'inline-flex',
                       alignItems: 'center',
-                      gap: 10,
-                      padding: '10px 12px',
-                      borderRadius: 13,
+                      gap: 7,
+                      padding: '7px 12px',
+                      borderRadius: 999,
                       background: '#f8fafc',
                       border: '1px solid #e2e8f0',
+                      fontSize: '0.78rem',
+                      fontWeight: 600,
+                      color: '#0f172a',
+                      maxWidth: '100%',
+                      overflow: 'hidden',
                     }}
                   >
-                    <span
-                      style={{
-                        width: 32,
-                        height: 32,
-                        borderRadius: 9,
-                        background: '#e0f2fe',
-                        color: '#0284c7',
-                        display: 'inline-flex',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                        flexShrink: 0,
-                      }}
-                    >
-                      <Mail size={16} />
+                    <Mail size={14} style={{ color: '#0284c7', flexShrink: 0 }} />
+                    <span style={{ whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                      krmgroup.sl@gmail.com
                     </span>
-                    <div style={{ minWidth: 0 }}>
-                      <div
-                        style={{
-                          fontSize: '0.64rem',
-                          fontWeight: 800,
-                          letterSpacing: '0.06em',
-                          color: '#64748b',
-                        }}
-                      >
-                        EMAIL
-                      </div>
-                      <div
-                        style={{
-                          fontSize: '0.84rem',
-                          fontWeight: 700,
-                          color: '#0f172a',
-                          whiteSpace: 'nowrap',
-                          overflow: 'hidden',
-                          textOverflow: 'ellipsis',
-                        }}
-                      >
-                        krmgroup.sl@gmail.com
-                      </div>
-                    </div>
                   </a>
 
                   <a
@@ -158,18 +127,18 @@ export function App() {
                     aria-label="Message on WhatsApp"
                     title="Message on WhatsApp"
                     style={{
-                      width: 52,
-                      borderRadius: 13,
-                      background: '#059669',
-                      color: '#ffffff',
                       display: 'inline-flex',
                       alignItems: 'center',
                       justifyContent: 'center',
                       flexShrink: 0,
-                      boxShadow: '0 6px 16px rgba(5, 150, 105, 0.28)',
+                      borderRadius: '50%',
                     }}
                   >
-                    <MessageCircle size={22} />
+                    <img
+                      src="/whatsapp-icon.png"
+                      alt="WhatsApp"
+                      style={{ width: 32, height: 32, display: 'block' }}
+                    />
                   </a>
                 </div>
 
