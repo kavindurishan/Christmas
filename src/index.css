@@ -323,33 +323,49 @@ button {
   opacity: 0.8;
 }
 
-/* Hero Section (2-column editorial) */
-.hero-editorial {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 32px;
+/* Hero Banner with cohesive Winter Scene */
+.hero-stage {
+  position: relative;
+  min-height: 500px;
+  border-radius: 28px;
+  overflow: hidden;
+  display: flex;
   align-items: center;
-  padding: 26px 0 38px;
+  padding: 48px 36px;
+  margin-bottom: 32px;
+  background:
+    linear-gradient(90deg, rgba(5, 15, 36, 0.96) 0%, rgba(5, 15, 36, 0.85) 38%, rgba(5, 15, 36, 0.12) 72%, rgba(5, 15, 36, 0) 100%),
+    linear-gradient(180deg, rgba(5, 15, 36, 0) 65%, rgba(5, 15, 36, 0.96) 100%),
+    url('/hero-scene.jpg') right center / cover no-repeat;
+  box-shadow: 0 26px 64px rgba(2, 8, 22, 0.65);
 }
 
-@media (min-width: 880px) {
-  .hero-editorial {
-    grid-template-columns: 1.05fr 0.95fr;
-    padding: 36px 0 48px;
+@media (max-width: 760px) {
+  .hero-stage {
+    min-height: 440px;
+    padding: 36px 22px;
+    background:
+      linear-gradient(180deg, rgba(5, 15, 36, 0.82) 0%, rgba(5, 15, 36, 0.72) 55%, rgba(5, 15, 36, 0.95) 100%),
+      url('/hero-scene.jpg') 72% center / cover no-repeat;
   }
 }
 
-.hero-editorial h1 {
-  margin: 0 0 16px;
-  font-size: clamp(2.8rem, 6.2vw, 4.4rem);
-  line-height: 1.04;
-  color: #ffffff;
-  text-shadow: 0 8px 32px rgba(2, 8, 22, 0.65);
+.hero-stage-content {
+  position: relative;
+  z-index: 2;
+  max-width: 500px;
 }
 
-.hero-editorial p {
+.hero-stage-content h1 {
+  margin: 0 0 16px;
+  font-size: clamp(2.7rem, 6vw, 4.3rem);
+  line-height: 1.04;
+  color: #ffffff;
+  text-shadow: 0 8px 32px rgba(2, 8, 22, 0.75);
+}
+
+.hero-stage-content p {
   margin: 0 0 26px;
-  max-width: 490px;
   color: var(--text-soft);
   font-size: 1.04rem;
   line-height: 1.65;

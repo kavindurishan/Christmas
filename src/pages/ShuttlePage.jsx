@@ -89,25 +89,8 @@ export function ShuttlePage() {
         <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
           <Link to="/" className="btn btn-ghost">
             <ArrowLeft size={17} />
-            <span>All Shuttles</span>
+            <span>Home</span>
           </Link>
-
-          <div className="shuttle-switcher">
-            <button
-              type="button"
-              className={`switch-tab ${shuttle.id === 'panadura' ? 'active' : ''}`}
-              onClick={() => navigate('/shuttle/panadura')}
-            >
-              Panadura
-            </button>
-            <button
-              type="button"
-              className={`switch-tab ${shuttle.id === 'negombo' ? 'active' : ''}`}
-              onClick={() => navigate('/shuttle/negombo')}
-            >
-              Negombo
-            </button>
-          </div>
         </div>
 
         <div className="nav-actions">
