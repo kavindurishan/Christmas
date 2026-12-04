@@ -35,7 +35,7 @@ export function DriverPresentPage() {
     : '🎄';
 
   return (
-    <div>
+    <div className="page-container">
       <header className="topbar no-print">
         <Link to={`/shuttle/${shuttle.id}`} className="btn btn-ghost">
           <ArrowLeft size={17} />

@@ -84,7 +84,7 @@ export function ShuttlePage() {
     CARD_COLORS.find((c) => c.id === id)?.border || '#f5c451';
 
   return (
-    <div>
+    <div className="page-container">
       <header className="topbar">
         <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
           <Link to="/" className="btn btn-ghost">

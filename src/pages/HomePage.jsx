@@ -82,38 +82,41 @@ export function HomePage() {
 
   return (
     <div>
-      {/* Cohesive Hero Banner (No Navbar) */}
+      {/* Full-Screen Edge-to-Edge Hero Banner */}
       <section className="hero-stage">
-        <div className="hero-stage-content">
-          <div className="eyebrow">SLIIT Shuttle Christmas 2026</div>
-          <h1 className="festive-font">
-            Wishes to our <span className="text-gold">Santa</span>
-          </h1>
-          <p>
-            A winter tribute for the drivers who get us to SLIIT safely every
-            single day. Select your shuttle, hang an ornament on our tree, and
-            share your gratitude.
-          </p>
-          <div className="hero-cta-row">
-            <button
-              type="button"
-              className="btn btn-gold"
-              onClick={() => setShowShuttlePicker(true)}
-            >
-              <TreePine size={17} />
-              <span>Explore &amp; Select Shuttle</span>
-              <ArrowRight size={16} />
-            </button>
-            <a href="#wish-tree" className="btn btn-ghost">
-              <Sparkles size={16} />
-              <span>Wish Tree ({stats.total.count})</span>
-            </a>
+        <div className="hero-stage-inner">
+          <div className="hero-stage-content">
+            <div className="eyebrow">SLIIT Shuttle Christmas 2026</div>
+            <h1 className="festive-font">
+              Wishes to our <span className="text-gold">Santa</span>
+            </h1>
+            <p>
+              A winter tribute for the drivers who get us to SLIIT safely every
+              single day. Select your shuttle, hang an ornament on our tree, and
+              share your gratitude.
+            </p>
+            <div className="hero-cta-row">
+              <button
+                type="button"
+                className="btn btn-gold"
+                onClick={() => setShowShuttlePicker(true)}
+              >
+                <TreePine size={17} />
+                <span>Explore &amp; Select Shuttle</span>
+                <ArrowRight size={16} />
+              </button>
+              <a href="#wish-tree" className="btn btn-ghost">
+                <Sparkles size={16} />
+                <span>Wish Tree ({stats.total.count})</span>
+              </a>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Section 2: Community Wish Tree + Merged Stats */}
-      <section id="wish-tree" className="tree-feature-section">
+      <div className="section-container">
+        {/* Section 2: Community Wish Tree + Merged Stats */}
+        <section id="wish-tree" className="tree-feature-section">
         <div>
           <div className="eyebrow">Community Wish Tree</div>
           <h2 className="section-title festive-font">
@@ -292,6 +295,8 @@ export function HomePage() {
           </div>
         </section>
       )}
+
+      </div>
 
       {/* Shuttle Picker Modal (triggered from "Explore & Select Shuttle") */}
       {showShuttlePicker && (
