@@ -391,13 +391,18 @@ button {
 }
 
 .wish-count-pill {
-  padding: 6px 12px;
+  padding: 4px 10px;
   border-radius: 999px;
   background: #fef2f2;
   border: 1px solid #fecaca;
-  font-size: 0.8rem;
+  font-size: 0.76rem;
   font-weight: 800;
   color: var(--blue-deep);
+  white-space: nowrap;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
 }
 
 .shuttle-card h2 {
