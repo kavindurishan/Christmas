@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
-import { ArrowLeft, Plus, Presentation, Sparkles } from 'lucide-react';
+import { ArrowLeft, ChevronLeft, ChevronRight, Plus, Presentation, Sparkles } from 'lucide-react';
 import { CARD_COLORS, ORNAMENTS, SHUTTLES } from '../data/shuttles';
 import { ChristmasTree } from '../components/ChristmasTree';
 import { WishModal } from '../components/WishModal';
@@ -14,14 +14,18 @@ export function ShuttlePage() {
   const [wishes, setWishes] = useState([]);
   const [loading, setLoading] = useState(true);
   const [filter, setFilter] = useState('All');
+  const [currentPage, setCurrentPage] = useState(0);
   const [showAddModal, setShowAddModal] = useState(false);
   const [selectedWish, setSelectedWish] = useState(null);
+
+  const CARDS_PER_PAGE = 4;
 
   useEffect(() => {
     if (!SHUTTLES[shuttleId]) {
       navigate('/shuttle/panadura', { replace: true });
       return;
     }
+    setCurrentPage(0);
     setLoading(true);
     fetch(`/api/wishes/${shuttleId}`)
       .then((res) => res.json())
@@ -61,6 +65,13 @@ export function ShuttlePage() {
             ? w.recipient.toLowerCase().includes('driver')
             : !w.recipient.toLowerCase().includes('driver')
         );
+
+  const totalPages = Math.max(1, Math.ceil(filteredWishes.length / CARDS_PER_PAGE));
+  const safePage = Math.min(currentPage, totalPages - 1);
+  const visibleWishes = filteredWishes.slice(
+    safePage * CARDS_PER_PAGE,
+    (safePage + 1) * CARDS_PER_PAGE
+  );
 
   const getEmoji = (id) => ORNAMENTS.find((o) => o.id === id)?.emoji || '🎄';
   const getCardTheme = (id) =>
@@ -147,7 +158,10 @@ export function ShuttlePage() {
                   key={tab}
                   type="button"
                   className={`filter-pill ${filter === tab ? 'active' : ''}`}
-                  onClick={() => setFilter(tab)}
+                  onClick={() => {
+                    setFilter(tab);
+                    setCurrentPage(0);
+                  }}
                 >
                   {tab === 'Driver' ? 'For Driver Uncle' : tab}
                 </button>
@@ -172,62 +186,112 @@ export function ShuttlePage() {
               </button>
             </div>
           ) : (
-            <div className="wishes-list">
-              {filteredWishes.map((wish) => {
-                const theme = getCardTheme(wish.color);
-                const initial = (wish.author || 'A').trim().charAt(0).toUpperCase();
-                return (
-                  <article
-                    key={wish.id}
-                    className="wish-card"
-                    style={{
-                      '--card-accent': theme.hex,
-                      '--card-border': theme.border,
-                    }}
-                  >
-                    <div className="wish-card-body">
-                      <div className="wish-card-top">
-                        <span className="wish-recipient">To: {wish.recipient}</span>
-                        <span className="wish-ornament-badge" aria-hidden="true">
-                          {getEmoji(wish.ornament)}
-                        </span>
+            <>
+              <div className="wishes-list">
+                {visibleWishes.map((wish) => {
+                  const theme = getCardTheme(wish.color);
+                  const initial = (wish.author || 'A').trim().charAt(0).toUpperCase();
+                  return (
+                    <article
+                      key={wish.id}
+                      className="wish-card"
+                      style={{
+                        '--card-accent': theme.hex,
+                        '--card-border': theme.border,
+                      }}
+                      onClick={() => setSelectedWish(wish)}
+                    >
+                      <div className="wish-card-body">
+                        <div className="wish-card-top">
+                          <span className="wish-recipient">To: {wish.recipient}</span>
+                          <span className="wish-ornament-badge" aria-hidden="true">
+                            {getEmoji(wish.ornament)}
+                          </span>
+                        </div>
+                        <p className="wish-message">{wish.message}</p>
                       </div>
-                      <p className="wish-message">{wish.message}</p>
-                    </div>
 
-                    <div className="wish-footer">
-                      <div className="wish-author-wrap">
-                        <span className="wish-author-avatar" aria-hidden="true">
-                          {initial}
-                        </span>
-                        <div>
-                          <div className="wish-author">{wish.author}</div>
-                          {wish.batch && (
-                            <div className="wish-batch">{wish.batch}</div>
-                          )}
+                      <div className="wish-footer">
+                        <div className="wish-author-wrap">
+                          <span className="wish-author-avatar" aria-hidden="true">
+                            {initial}
+                          </span>
+                          <div>
+                            <div className="wish-author">{wish.author}</div>
+                            {wish.batch && (
+                              <div className="wish-batch">{wish.batch}</div>
+                            )}
+                          </div>
+                        </div>
+                        <div className="react-group">
+                          <button
+                            type="button"
+                            className="react-btn"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              handleReact(wish.id, 'heart');
+                            }}
+                          >
+                            ❤️ <span>{wish.reactions?.heart || 0}</span>
+                          </button>
+                          <button
+                            type="button"
+                            className="react-btn"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              handleReact(wish.id, 'tree');
+                            }}
+                          >
+                            🎄 <span>{wish.reactions?.tree || 0}</span>
+                          </button>
                         </div>
                       </div>
-                      <div className="react-group">
-                        <button
-                          type="button"
-                          className="react-btn"
-                          onClick={() => handleReact(wish.id, 'heart')}
-                        >
-                          ❤️ <span>{wish.reactions?.heart || 0}</span>
-                        </button>
-                        <button
-                          type="button"
-                          className="react-btn"
-                          onClick={() => handleReact(wish.id, 'tree')}
-                        >
-                          🎄 <span>{wish.reactions?.tree || 0}</span>
-                        </button>
-                      </div>
-                    </div>
-                  </article>
-                );
-              })}
-            </div>
+                    </article>
+                  );
+                })}
+              </div>
+
+              {totalPages > 1 && (
+                <div className="wish-pagination">
+                  <button
+                    type="button"
+                    className="page-arrow-btn"
+                    onClick={() => setCurrentPage((p) => Math.max(0, p - 1))}
+                    disabled={safePage === 0}
+                    aria-label="Previous wishes"
+                  >
+                    <ChevronLeft size={18} />
+                    <span>Prev</span>
+                  </button>
+
+                  <div className="page-dots" aria-label={`Page ${safePage + 1} of ${totalPages}`}>
+                    {Array.from({ length: totalPages }).map((_, idx) => (
+                      <button
+                        key={idx}
+                        type="button"
+                        className={`page-dot ${idx === safePage ? 'active' : ''}`}
+                        onClick={() => setCurrentPage(idx)}
+                        aria-label={`Go to page ${idx + 1}`}
+                      />
+                    ))}
+                    <span className="page-counter">
+                      {safePage + 1} / {totalPages}
+                    </span>
+                  </div>
+
+                  <button
+                    type="button"
+                    className="page-arrow-btn"
+                    onClick={() => setCurrentPage((p) => Math.min(totalPages - 1, p + 1))}
+                    disabled={safePage === totalPages - 1}
+                    aria-label="Next wishes"
+                  >
+                    <span>Next</span>
+                    <ChevronRight size={18} />
+                  </button>
+                </div>
+              )}
+            </>
           )}
         </section>
       </div>
@@ -236,7 +300,10 @@ export function ShuttlePage() {
         <WishModal
           shuttle={shuttle}
           onClose={() => setShowAddModal(false)}
-          onCreated={(newWish) => setWishes((prev) => [newWish, ...prev])}
+          onCreated={(newWish) => {
+            setWishes((prev) => [newWish, ...prev]);
+            setCurrentPage(0);
+          }}
         />
       )}
 

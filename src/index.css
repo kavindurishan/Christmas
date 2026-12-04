@@ -566,8 +566,14 @@ button {
 
 .wishes-list {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 16px;
+}
+
+@media (max-width: 640px) {
+  .wishes-list {
+    grid-template-columns: 1fr;
+  }
 }
 
 .wish-card {
@@ -577,6 +583,7 @@ button {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+  height: 236px;
   padding: 20px 18px 16px;
   border-radius: 20px;
   background:
@@ -588,6 +595,7 @@ button {
     0 14px 32px rgba(36, 4, 6, 0.34),
     inset 0 1px 0 rgba(255, 255, 255, 0.9);
   overflow: hidden;
+  cursor: pointer;
   transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
 }
 
@@ -650,10 +658,13 @@ button {
 .wish-message {
   position: relative;
   font-size: 0.94rem;
-  line-height: 1.6;
+  line-height: 1.55;
   color: #1f2937;
-  margin: 0 0 16px;
-  white-space: pre-wrap;
+  margin: 0 0 12px;
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
   word-break: break-word;
 }
 
@@ -731,6 +742,73 @@ button {
 
 .react-btn:active {
   transform: scale(0.95);
+}
+
+/* Wish Wall Pagination */
+.wish-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 18px;
+  padding: 10px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(8px);
+}
+
+.page-arrow-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--text-light);
+  font-size: 0.82rem;
+  font-weight: 700;
+  transition: background 0.16s ease, transform 0.16s ease, opacity 0.16s ease;
+}
+
+.page-arrow-btn:hover:not(:disabled) {
+  background: #ffffff;
+  color: var(--blue-deep);
+  transform: translateY(-1px);
+}
+
+.page-arrow-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.page-dots {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.page-dot {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: none;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.28);
+  transition: width 0.2s ease, background 0.2s ease;
+}
+
+.page-dot.active {
+  width: 22px;
+  background: var(--gold);
+}
+
+.page-counter {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text-soft);
+  margin-left: 4px;
 }
 
 /* Modal */
