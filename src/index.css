@@ -543,6 +543,24 @@ button {
   transform: scale(1.18);
 }
 
+@keyframes treeTwinkle {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(0.85);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+}
+
+.tree-fairy-light {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: treeTwinkle 2.2s ease-in-out infinite;
+}
+
 /* Wish Wall */
 .wall-header {
   display: flex;
