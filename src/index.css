@@ -1243,17 +1243,135 @@ button {
   background: rgba(255, 255, 255, 0.2);
 }
 
+.print-only {
+  display: none;
+}
+
 /* Print styles */
 @media print {
+  @page {
+    size: A4;
+    margin: 12mm;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  html,
   body {
     background: #ffffff !important;
-    color: #000000 !important;
+    color: #1f1214 !important;
+    min-height: auto !important;
   }
-  .no-print {
+
+  .no-print,
+  .snow-layer {
     display: none !important;
   }
+
+  .print-only {
+    display: block !important;
+  }
+
   .app-shell {
-    padding: 0;
-    max-width: 100%;
+    padding: 0 !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+  }
+
+  .print-keepsake-header {
+    text-align: center;
+    padding: 18px 20px 16px;
+    margin-bottom: 20px;
+    border-radius: 18px;
+    background: linear-gradient(160deg, #fffaf5 0%, #fef2f2 100%) !important;
+    border: 2px solid #991b1b !important;
+    outline: 2px dashed #d97706;
+    outline-offset: -7px;
+  }
+
+  .print-keepsake-ornaments {
+    font-size: 1.25rem;
+    letter-spacing: 0.28em;
+    margin-bottom: 6px;
+  }
+
+  .print-keepsake-pill {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: #991b1b !important;
+    color: #fef3c7 !important;
+    margin-bottom: 8px;
+  }
+
+  .print-keepsake-title {
+    margin: 2px 0 6px !important;
+    font-size: 2.35rem !important;
+    line-height: 1.1 !important;
+    color: #7f1d1d !important;
+    background: none !important;
+    -webkit-text-fill-color: #7f1d1d !important;
+    text-shadow: none !important;
+  }
+
+  .print-keepsake-sub {
+    margin: 0;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #6b4c50 !important;
+  }
+
+  .keepsake-section {
+    margin-top: 12px !important;
+  }
+
+  .keepsake-section-title {
+    display: none !important;
+  }
+
+  .keepsake-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 12px !important;
+  }
+
+  .keepsake-card {
+    height: auto !important;
+    min-height: 0 !important;
+    padding: 14px 14px 12px !important;
+    border-radius: 14px !important;
+    background: #fffdfb !important;
+    border: 1.5px solid color-mix(in srgb, var(--card-border) 55%, #e5e7eb) !important;
+    box-shadow: none !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .keepsake-card .wish-message {
+    display: block !important;
+    -webkit-line-clamp: unset !important;
+    overflow: visible !important;
+    white-space: pre-wrap !important;
+    font-size: 0.86rem !important;
+    line-height: 1.5 !important;
+    margin-bottom: 10px !important;
+  }
+
+  .print-keepsake-footer {
+    margin-top: 18px;
+    padding-top: 10px;
+    border-top: 1.5px dashed #fca5a5;
+    text-align: center;
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: #7f1d1d !important;
+    break-inside: avoid;
   }
 }
