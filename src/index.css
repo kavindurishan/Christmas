@@ -24,8 +24,8 @@
 }
 
 html {
-  scrollbar-width: thin;
-  scrollbar-color: #b91c1c #240406;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
 }
 
 html,
@@ -42,22 +42,9 @@ body {
 }
 
 ::-webkit-scrollbar {
-  width: 9px;
-  height: 9px;
-}
-
-::-webkit-scrollbar-track {
-  background: #240406;
-}
-
-::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, #b91c1c 0%, #f59e0b 100%);
-  border-radius: 999px;
-  border: 2px solid #240406;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: linear-gradient(180deg, #dc2626 0%, #fcd34d 100%);
+  display: none;
+  width: 0;
+  height: 0;
 }
 
 a {
