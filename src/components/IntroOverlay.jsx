@@ -1,42 +1,25 @@
 import React, { useEffect, useState } from 'react';
 
 export function IntroOverlay() {
-  const [visible, setVisible] = useState(() => {
-    try {
-      return !sessionStorage.getItem('sliit_xmas_intro_seen');
-    } catch {
-      return true;
-    }
-  });
+  const [visible, setVisible] = useState(true);
   const [fading, setFading] = useState(false);
 
   useEffect(() => {
-    if (!visible) return;
     const fadeTimer = setTimeout(() => setFading(true), 1950);
     const hideTimer = setTimeout(() => {
       setVisible(false);
-      try {
-        sessionStorage.setItem('sliit_xmas_intro_seen', '1');
-      } catch {
-        // ignore storage errors
-      }
     }, 2400);
 
     return () => {
       clearTimeout(fadeTimer);
       clearTimeout(hideTimer);
     };
-  }, [visible]);
+  }, []);
 
   function handleSkip() {
     setFading(true);
     setTimeout(() => {
       setVisible(false);
-      try {
-        sessionStorage.setItem('sliit_xmas_intro_seen', '1');
-      } catch {
-        // ignore
-      }
     }, 250);
   }
 
