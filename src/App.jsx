@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
-import { Mail, MessageCircle, X } from 'lucide-react';
+import { Mail, MessageCircle } from 'lucide-react';
 import { Snowfall } from './components/Snowfall';
 import { HomePage } from './pages/HomePage';
 import { ShuttlePage } from './pages/ShuttlePage';
@@ -65,21 +65,6 @@ export function App() {
               />
 
               <div style={{ padding: '20px 24px 20px', position: 'relative' }}>
-                <button
-                  type="button"
-                  className="icon-close"
-                  style={{
-                    borderRadius: '50%',
-                    position: 'absolute',
-                    top: 16,
-                    right: 16,
-                  }}
-                  onClick={() => setShowKrmModal(false)}
-                  aria-label="Close"
-                >
-                  <X size={16} />
-                </button>
-
                 {/* Centered Prominent Logo (No Frame) + Name */}
                 <div style={{ textAlign: 'center', marginBottom: 20 }}>
                   <img
@@ -191,9 +176,7 @@ export function App() {
                 {/* Modal Footer */}
                 <div
                   style={{
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'space-between',
+                    textAlign: 'center',
                     paddingTop: 14,
                     borderTop: '1px solid #f1f5f9',
                     fontSize: '0.78rem',
@@ -201,21 +184,6 @@ export function App() {
                   }}
                 >
                   <span>Engineered in Sri Lanka • KRM Group</span>
-                  <button
-                    type="button"
-                    onClick={() => setShowKrmModal(false)}
-                    style={{
-                      padding: '7px 14px',
-                      borderRadius: 10,
-                      border: '1px solid #e2e8f0',
-                      background: '#f8fafc',
-                      color: '#0f172a',
-                      fontWeight: 700,
-                      fontSize: '0.8rem',
-                    }}
-                  >
-                    Close
-                  </button>
                 </div>
               </div>
             </div>
