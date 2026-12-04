@@ -800,28 +800,23 @@ button {
   padding-top: 20px;
   border-top: 1px solid rgba(255, 255, 255, 0.14);
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 12px;
-  flex-wrap: wrap;
+  gap: 5px;
   color: var(--text-soft);
-  font-size: 0.82rem;
+  font-size: 0.85rem;
   text-align: center;
 }
 
-.footer-logo-badge {
-  width: 30px;
-  height: 30px;
-  border-radius: 9px;
-  background: rgba(255, 255, 255, 0.12);
-  border: 1px solid rgba(252, 211, 77, 0.45);
-  color: var(--gold);
-  font-weight: 800;
+.footer-brand-highlight {
+  color: #fde68a;
+  font-weight: 700;
+}
+
+.footer-subline {
   font-size: 0.78rem;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
+  color: rgba(254, 205, 211, 0.72);
 }
 
 /* Print styles */

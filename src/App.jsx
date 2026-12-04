@@ -18,12 +18,16 @@ export function App() {
         </Routes>
 
         <footer className="site-footer no-print">
-          <span className="footer-logo-badge" aria-hidden="true">
-            KR
-          </span>
-          <span>
-            Crafted with ❤️ by <strong>Kavindu Rishan</strong> • SLIIT Shuttles 2026
-          </span>
+          <div>
+            Designed &amp; Developed with{' '}
+            <span style={{ color: '#fb7185', fontWeight: 700 }} aria-hidden="true">
+              ♡
+            </span>{' '}
+            by <span className="footer-brand-highlight">KRM Technologies</span>
+          </div>
+          <div className="footer-subline">
+            A Technology Division of KRM Group
+          </div>
         </footer>
       </main>
     </BrowserRouter>
