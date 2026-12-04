@@ -64,6 +64,7 @@ export function HomePage() {
         <h1 className="festive-font">
           Wishes to our <span className="text-gold">Santa</span>
         </h1>
+        <div className="hero-subbrand">SLIIT Shuttles Christmas 2026</div>
         <p>
           Select your shuttle below to hang a Christmas wish on the tree for our{' '}
           <strong>Driver Uncle, Helper &amp; Shuttle Friends</strong>.

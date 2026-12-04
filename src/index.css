@@ -275,11 +275,22 @@ button {
 }
 
 .hero h1 {
-  margin: 0 0 12px;
+  margin: 0 0 6px;
   font-size: clamp(2.4rem, 6vw, 3.8rem);
   line-height: 1.06;
   color: #ffffff;
   text-shadow: 0 4px 24px rgba(0, 0, 0, 0.45);
+}
+
+.hero-subbrand {
+  font-family: 'Cinzel', Georgia, serif;
+  font-size: clamp(1rem, 2.3vw, 1.3rem);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #fde68a;
+  margin: 2px 0 14px;
+  text-shadow: 0 2px 14px rgba(252, 211, 77, 0.25);
 }
 
 .hero p {
