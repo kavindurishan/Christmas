@@ -5,10 +5,10 @@ export function IntroOverlay() {
   const [fading, setFading] = useState(false);
 
   useEffect(() => {
-    const fadeTimer = setTimeout(() => setFading(true), 1950);
+    const fadeTimer = setTimeout(() => setFading(true), 1850);
     const hideTimer = setTimeout(() => {
       setVisible(false);
-    }, 2400);
+    }, 2300);
 
     return () => {
       clearTimeout(fadeTimer);
@@ -33,12 +33,12 @@ export function IntroOverlay() {
     >
       <div className="intro-snowflake-iris" aria-hidden="true">
         <svg
-          width="116"
-          height="116"
+          width="176"
+          height="176"
           viewBox="0 0 24 24"
           fill="none"
           stroke="currentColor"
-          strokeWidth="1.25"
+          strokeWidth="1.15"
           strokeLinecap="round"
           strokeLinejoin="round"
         >
@@ -51,13 +51,6 @@ export function IntroOverlay() {
           <polyline points="4.5 9.5 7 12 4.5 14.5" />
           <polyline points="19.5 9.5 17 12 19.5 14.5" />
         </svg>
-      </div>
-
-      <div className="intro-caption">
-        <div className="intro-title festive-font">
-          Wishes to our <span className="text-gold">Santa</span>
-        </div>
-        <div className="intro-sub">SLIIT Shuttles Christmas 2026</div>
       </div>
 
       <button type="button" className="intro-skip-btn" onClick={handleSkip}>
