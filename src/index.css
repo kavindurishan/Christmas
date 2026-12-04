@@ -28,8 +28,9 @@ body {
   padding: 0;
   min-height: 100%;
   background:
-    linear-gradient(180deg, rgba(4, 16, 40, 0.55) 0%, rgba(7, 26, 62, 0.45) 52%, rgba(4, 14, 36, 0.68) 100%),
-    url('/christmas-bg.jpg') center center / cover no-repeat fixed;
+    radial-gradient(circle at 84% 9%, rgba(254, 240, 138, 0.16) 0%, transparent 30%),
+    radial-gradient(circle at 18% 22%, rgba(56, 189, 248, 0.13) 0%, transparent 45%),
+    linear-gradient(180deg, var(--bg-sky-top) 0%, var(--bg-sky-mid) 48%, var(--bg-sky-bot) 100%);
   color: var(--text-main);
   font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
   -webkit-font-smoothing: antialiased;
@@ -86,8 +87,20 @@ button {
   top: 72px;
   left: 6%;
   width: 210px;
-  opacity: 0.38;
+  opacity: 0.42;
   filter: drop-shadow(0 0 12px rgba(253, 224, 71, 0.45));
+}
+
+.village-horizon {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: auto;
+  min-height: 220px;
+  max-height: 42vh;
+  opacity: 0.72;
 }
 
 /* Warm Golden & Red Fairy Lights */
