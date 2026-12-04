@@ -25,7 +25,7 @@ export function HomePage() {
       <header className="topbar">
         <div className="brand-pill">
           <Bus size={16} />
-          <span>SLIIT Shuttle Christmas 2026</span>
+          <span>SLIIT Shuttles • Wishes to our Santa</span>
         </div>
         <div className="nav-actions">
           <Link to="/qr" className="btn btn-ghost">
@@ -40,10 +40,10 @@ export function HomePage() {
           <Sparkles size={14} />
           <span>Spread Festive Cheer on Your Ride</span>
         </div>
-        <h1 className="festive-font">SLIIT Shuttle Christmas Wishes</h1>
+        <h1 className="festive-font">Wishes to our Santa 🎅</h1>
         <p>
           Select your shuttle below to hang a Christmas wish on the tree for our{' '}
-          <strong>Driver Uncle, Helper &amp; Shuttle Friends</strong>.
+          <strong>Shuttle Santa (Driver Uncle), Helper &amp; Friends</strong>.
         </p>
       </section>
 

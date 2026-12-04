@@ -12,25 +12,25 @@ export function QrPosterPage() {
     {
       key: 'panadura',
       tag: 'Panadura ⇄ SLIIT',
-      title: 'Panadura Shuttle Wishes',
+      title: 'Wishes to our Santa 🎅',
       subtitle:
-        'Scan this QR code to hang your Christmas wish on the Panadura Shuttle Tree for our Driver Uncle & friends!',
+        'Scan this QR code to hang your Christmas wish on the Panadura Shuttle Tree for our Driver Uncle!',
       url: `${baseUrl.replace(/\/$/, '')}/shuttle/panadura`,
     },
     {
       key: 'negombo',
       tag: 'Negombo ⇄ SLIIT',
-      title: 'Negombo Shuttle Wishes',
+      title: 'Wishes to our Santa 🎅',
       subtitle:
-        'Scan this QR code to hang your Christmas wish on the Negombo Shuttle Tree for our Driver Uncle & friends!',
+        'Scan this QR code to hang your Christmas wish on the Negombo Shuttle Tree for our Driver Uncle!',
       url: `${baseUrl.replace(/\/$/, '')}/shuttle/negombo`,
     },
     {
       key: 'home',
       tag: 'All SLIIT Shuttles',
-      title: 'SLIIT Shuttle Christmas Wishes',
+      title: 'Wishes to our Santa 🎅',
       subtitle:
-        'Scan to pick your shuttle (Panadura or Negombo) and send your Christmas wishes!',
+        'Scan to pick your shuttle (Panadura or Negombo) and send your Christmas wishes to our Driver Uncle!',
       url: `${baseUrl.replace(/\/$/, '')}/`,
     },
   ];

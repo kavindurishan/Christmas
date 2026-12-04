@@ -62,10 +62,11 @@ export function DriverPresentPage() {
       </header>
 
       <section className="hero" style={{ marginBottom: 16 }}>
-        <div className="hero-badge">Driver Appreciation Keepsake</div>
-        <h1 className="festive-font">Thank You, {shuttle.name} Uncle!</h1>
+        <div className="hero-badge">Wishes to our Santa • Keepsake</div>
+        <h1 className="festive-font">Wishes to our Santa 🎅</h1>
         <p>
-          {wishes.length} heartfelt Christmas wishes from your SLIIT students
+          Thank you, <strong>{shuttle.name} Uncle</strong> — {wishes.length}{' '}
+          heartfelt Christmas wishes from your SLIIT students
         </p>
       </section>
 

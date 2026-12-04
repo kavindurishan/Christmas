@@ -118,8 +118,10 @@ export function ShuttlePage() {
           <Sparkles size={14} />
           <span>{shuttle.route}</span>
         </div>
-        <h1 className="festive-font">{shuttle.name} Wish Tree</h1>
-        <p>{shuttle.description}</p>
+        <h1 className="festive-font">Wishes to our Santa 🎅</h1>
+        <p>
+          <strong>{shuttle.name}</strong> — {shuttle.description}
+        </p>
       </section>
 
       <div className="shuttle-workspace">
