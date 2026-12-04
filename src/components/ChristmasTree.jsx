@@ -1,30 +1,72 @@
 import React from 'react';
 import { CARD_COLORS, ORNAMENTS } from '../data/shuttles';
 
-// Balanced (x, y) coordinates inside the SVG tree (viewBox 0 0 360 440)
-const ORNAMENT_SLOTS = [
-  { x: 180, y: 122 },
-  { x: 148, y: 165 },
-  { x: 212, y: 168 },
-  { x: 125, y: 218 },
-  { x: 180, y: 205 },
-  { x: 235, y: 218 },
-  { x: 105, y: 274 },
-  { x: 158, y: 262 },
-  { x: 208, y: 264 },
-  { x: 256, y: 276 },
-  { x: 88, y: 332 },
-  { x: 138, y: 324 },
-  { x: 184, y: 314 },
-  { x: 230, y: 326 },
-  { x: 274, y: 334 },
-  { x: 116, y: 356 },
-  { x: 166, y: 354 },
-  { x: 244, y: 356 },
-];
+function getHalfWidthAtY(y) {
+  if (y <= 198) {
+    return Math.max(0, ((y - 70) / 130) * 80);
+  }
+  if (y <= 288) {
+    return Math.max(0, ((y - 130) / 160) * 112);
+  }
+  return Math.max(0, ((y - 190) / 184) * 138);
+}
+
+function buildSlotsForRadius(count, radius) {
+  const slots = [];
+  const minSpacing = radius * 2.35;
+  const rowStep = Math.max(radius * 2.5, 22);
+  let y = 114;
+
+  while (slots.length < count && y <= 360) {
+    const usableHalf = Math.max(0, getHalfWidthAtY(y) - radius - 8);
+    const maxInRow =
+      usableHalf < radius
+        ? 1
+        : Math.floor((usableHalf * 2) / minSpacing) + 1;
+    const inRow = Math.min(maxInRow, count - slots.length);
+
+    if (inRow === 1) {
+      slots.push({ x: 180, y });
+    } else {
+      const span = Math.min(usableHalf, ((inRow - 1) * minSpacing) / 2);
+      const step = (span * 2) / (inRow - 1);
+      for (let i = 0; i < inRow; i++) {
+        slots.push({ x: 180 - span + i * step, y });
+      }
+    }
+    y += rowStep;
+  }
+
+  return slots;
+}
+
+function getTreeLayout(count) {
+  if (count === 0) {
+    return { slots: [], radius: 14.5, fontSize: 15, strokeWidth: 2.4 };
+  }
+
+  let radius = 14.5;
+  if (count > 45) radius = 8.2;
+  else if (count > 26) radius = 9.5;
+  else if (count > 14) radius = 11.5;
+
+  let slots = buildSlotsForRadius(count, radius);
+  while (slots.length < count && radius > 5.5) {
+    radius = Number((radius * 0.88).toFixed(2));
+    slots = buildSlotsForRadius(count, radius);
+  }
+
+  return {
+    slots,
+    radius,
+    fontSize: Number((radius * 1.04).toFixed(1)),
+    strokeWidth: Number(Math.max(1.2, radius * 0.16).toFixed(2)),
+  };
+}
 
 export function ChristmasTree({ wishes, onSelectWish }) {
-  const displayed = wishes.slice(0, ORNAMENT_SLOTS.length);
+  const { slots, radius, fontSize, strokeWidth } = getTreeLayout(wishes.length);
+  const displayed = wishes.slice(0, slots.length);
 
   const getEmoji = (ornamentId) =>
     ORNAMENTS.find((o) => o.id === ornamentId)?.emoji || '🎄';
@@ -115,8 +157,9 @@ export function ChristmasTree({ wishes, onSelectWish }) {
 
         {/* Interactive Wish Ornaments */}
         {displayed.map((wish, idx) => {
-          const pos = ORNAMENT_SLOTS[idx];
+          const pos = slots[idx];
           const ringColor = getColor(wish.color);
+          const stringLen = Math.max(5, radius * 0.45);
           return (
             <g
               key={wish.id}
@@ -125,25 +168,25 @@ export function ChristmasTree({ wishes, onSelectWish }) {
             >
               <line
                 x1={pos.x}
-                y1={pos.y - 22}
+                y1={pos.y - radius - stringLen}
                 x2={pos.x}
-                y2={pos.y - 12}
+                y2={pos.y - radius + 2}
                 stroke="#fde68a"
-                strokeWidth="1.5"
+                strokeWidth={Math.max(1, strokeWidth * 0.65)}
               />
               <circle
                 cx={pos.x}
                 cy={pos.y}
-                r="16"
+                r={radius}
                 fill="rgba(7, 25, 19, 0.85)"
                 stroke={ringColor}
-                strokeWidth="2.5"
+                strokeWidth={strokeWidth}
               />
               <text
                 x={pos.x}
-                y={pos.y + 6}
+                y={pos.y + fontSize * 0.36}
                 textAnchor="middle"
-                fontSize="16"
+                fontSize={fontSize}
               >
                 {getEmoji(wish.ornament)}
               </text>
