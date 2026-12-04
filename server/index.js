@@ -149,6 +149,15 @@ app.get('/api/shuttles', (_req, res) => {
   });
 });
 
+app.get('/api/wishes', (_req, res) => {
+  const data = readWishes();
+  const combined = [
+    ...data.panadura.map((w) => ({ ...w, shuttleId: 'panadura', shuttleName: 'Panadura' })),
+    ...data.negombo.map((w) => ({ ...w, shuttleId: 'negombo', shuttleName: 'Negombo' })),
+  ].sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
+  res.json({ wishes: combined });
+});
+
 app.get('/api/wishes/:shuttleId', (req, res) => {
   const { shuttleId } = req.params;
   if (!VALID_SHUTTLES.includes(shuttleId)) {
