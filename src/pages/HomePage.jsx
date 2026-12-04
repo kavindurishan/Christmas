@@ -56,21 +56,8 @@ export function HomePage() {
 
   return (
     <div>
-      <section className="hero" style={{ marginTop: 12 }}>
-        <div className="hero-badge">
-          <Sparkles size={14} />
-          <span>For Our Shuttle Drivers &amp; Crew</span>
-        </div>
-        <h1 className="festive-font">
-          Wishes to our <span className="text-gold">Santa</span>
-        </h1>
-        <div className="hero-subbrand">SLIIT Shuttles Christmas 2026</div>
-        <p>
-          Select your shuttle below to hang a Christmas wish on the tree for our{' '}
-          <strong>Driver Uncle, Helper &amp; Shuttle Friends</strong>.
-        </p>
-
-        {/* Festive Christmas Countdown Tiles */}
+      {/* Festive Christmas Countdown Tiles at Top Center */}
+      <div style={{ display: 'flex', justifyContent: 'center', marginBottom: 22 }}>
         <div className="xmas-countdown-wrap" aria-label="Countdown to Christmas">
           <div className="xmas-countdown-title">
             <span>🎄</span>
@@ -99,6 +86,21 @@ export function HomePage() {
             </div>
           </div>
         </div>
+      </div>
+
+      <section className="hero" style={{ marginTop: 0 }}>
+        <div className="hero-badge">
+          <Sparkles size={14} />
+          <span>For Our Shuttle Drivers &amp; Crew</span>
+        </div>
+        <h1 className="festive-font">
+          Wishes to our <span className="text-gold">Santa</span>
+        </h1>
+        <div className="hero-subbrand">SLIIT Shuttles Christmas 2026</div>
+        <p>
+          Select your shuttle below to hang a Christmas wish on the tree for our{' '}
+          <strong>Driver Uncle, Helper &amp; Shuttle Friends</strong>.
+        </p>
       </section>
 
       <section className="shuttle-grid">
