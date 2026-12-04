@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Bus, Sparkles, TreePine, ArrowRight } from 'lucide-react';
+import { Sparkles, TreePine, ArrowRight } from 'lucide-react';
 import { SHUTTLES } from '../data/shuttles';
 
 function getChristmasCountdownParts() {
@@ -56,14 +56,7 @@ export function HomePage() {
 
   return (
     <div>
-      <header className="topbar">
-        <div className="brand-pill">
-          <Bus size={16} />
-          <span>SLIIT Shuttle Christmas 2026</span>
-        </div>
-      </header>
-
-      <section className="hero">
+      <section className="hero" style={{ marginTop: 12 }}>
         <div className="hero-badge">
           <Sparkles size={14} />
           <span>For Our Shuttle Drivers &amp; Crew</span>
@@ -104,21 +97,6 @@ export function HomePage() {
               <div className="xmas-time-label">Secs</div>
             </div>
           </div>
-        </div>
-      </section>
-
-      <section className="steps-strip" aria-label="How it works">
-        <div className="step-pill">
-          <span className="step-num">1</span>
-          <span>Pick Your Shuttle</span>
-        </div>
-        <div className="step-pill">
-          <span className="step-num">2</span>
-          <span>Hang Your Wish</span>
-        </div>
-        <div className="step-pill">
-          <span className="step-num">3</span>
-          <span>Surprise Driver Uncle</span>
         </div>
       </section>
 
