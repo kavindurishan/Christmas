@@ -16,6 +16,15 @@ export function App() {
           <Route path="/shuttle/:shuttleId/present" element={<DriverPresentPage />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
+
+        <footer className="site-footer no-print">
+          <span className="footer-logo-badge" aria-hidden="true">
+            KR
+          </span>
+          <span>
+            Crafted with ❤️ by <strong>Kavindu Rishan</strong> • SLIIT Shuttles 2026
+          </span>
+        </footer>
       </main>
     </BrowserRouter>
   );
