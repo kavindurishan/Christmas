@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Bus, Sparkles, TreePine, ArrowRight } from 'lucide-react';
+import { Sparkles, TreePine, ArrowRight } from 'lucide-react';
 import { CARD_COLORS, ORNAMENTS, SHUTTLES } from '../data/shuttles';
 import { ChristmasTree } from '../components/ChristmasTree';
 import { WishDetailModal } from '../components/WishDetailModal';
@@ -81,17 +81,7 @@ export function HomePage() {
 
   return (
     <div>
-      <header className="topbar">
-        <div className="brand-pill">
-          <Bus size={16} />
-          <span>SLIIT Shuttles • Wishes to our Santa</span>
-        </div>
-        <div className="brand-pill">
-          <span>🎄 {stats.total.count} Wishes Hanging</span>
-        </div>
-      </header>
-
-      <section className="hero">
+      <section className="hero" style={{ marginTop: 18 }}>
         <div className="hero-badge">
           <Sparkles size={14} />
           <span>SLIIT Shuttle Christmas 2026</span>
