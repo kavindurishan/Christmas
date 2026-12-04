@@ -6,7 +6,6 @@ import { CARD_COLORS, ORNAMENTS, RECIPIENTS } from '../data/shuttles';
 export function WishModal({ shuttle, onClose, onCreated }) {
   const [recipient, setRecipient] = useState(RECIPIENTS[0]);
   const [author, setAuthor] = useState('');
-  const [isAnonymous, setIsAnonymous] = useState(false);
   const [batch, setBatch] = useState('');
   const [ornament, setOrnament] = useState('star');
   const [color, setColor] = useState('crimson');
@@ -29,7 +28,7 @@ export function WishModal({ shuttle, onClose, onCreated }) {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           author,
-          isAnonymous,
+          isAnonymous: false,
           batch,
           recipient,
           message,
@@ -122,9 +121,8 @@ export function WishModal({ shuttle, onClose, onCreated }) {
               <input
                 type="text"
                 className="form-input"
-                placeholder={isAnonymous ? 'Anonymous' : 'e.g., Kavindu'}
-                disabled={isAnonymous}
-                value={isAnonymous ? '' : author}
+                placeholder="e.g., Kavindu"
+                value={author}
                 onChange={(e) => setAuthor(e.target.value)}
                 maxLength={40}
               />
@@ -140,17 +138,6 @@ export function WishModal({ shuttle, onClose, onCreated }) {
                 maxLength={24}
               />
             </div>
-          </div>
-
-          <div className="form-group">
-            <label style={{ display: 'inline-flex', alignItems: 'center', gap: 8, fontSize: '0.88rem', cursor: 'pointer' }}>
-              <input
-                type="checkbox"
-                checked={isAnonymous}
-                onChange={(e) => setIsAnonymous(e.target.checked)}
-              />
-              <span>Post anonymously</span>
-            </label>
           </div>
 
           <div className="form-group">
