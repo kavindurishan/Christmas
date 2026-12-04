@@ -1,30 +1,32 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Bus, Sparkles, TreePine, ArrowRight, Clock } from 'lucide-react';
+import { Bus, Sparkles, TreePine, ArrowRight } from 'lucide-react';
 import { SHUTTLES } from '../data/shuttles';
 
-function getChristmasCountdown() {
+function getChristmasCountdownParts() {
   const now = new Date();
   const target = new Date(now.getFullYear(), 11, 25, 0, 0, 0);
   if (now > target) {
     target.setFullYear(target.getFullYear() + 1);
   }
   const diff = Math.max(0, target.getTime() - now.getTime());
-  const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-  const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
-  const mins = Math.floor((diff / (1000 * 60)) % 60);
-  return `${days}d : ${String(hours).padStart(2, '0')}h : ${String(mins).padStart(2, '0')}m`;
+  return {
+    days: String(Math.floor(diff / (1000 * 60 * 60 * 24))).padStart(2, '0'),
+    hours: String(Math.floor((diff / (1000 * 60 * 60)) % 24)).padStart(2, '0'),
+    mins: String(Math.floor((diff / (1000 * 60)) % 60)).padStart(2, '0'),
+    secs: String(Math.floor((diff / 1000) % 60)).padStart(2, '0'),
+  };
 }
 
 export function HomePage() {
   const [counts, setCounts] = useState({ panadura: 0, negombo: 0 });
   const [previews, setPreviews] = useState({ panadura: null, negombo: null });
-  const [countdown, setCountdown] = useState(getChristmasCountdown);
+  const [countdown, setCountdown] = useState(getChristmasCountdownParts);
 
   useEffect(() => {
     const timer = setInterval(() => {
-      setCountdown(getChristmasCountdown());
-    }, 30000);
+      setCountdown(getChristmasCountdownParts());
+    }, 1000);
     return () => clearInterval(timer);
   }, []);
 
@@ -59,10 +61,6 @@ export function HomePage() {
           <Bus size={16} />
           <span>SLIIT Shuttle Christmas 2026</span>
         </div>
-        <div className="countdown-pill">
-          <Clock size={15} />
-          <span>🎄 {countdown} to Christmas</span>
-        </div>
       </header>
 
       <section className="hero">
@@ -77,6 +75,36 @@ export function HomePage() {
           Select your shuttle below to hang a Christmas wish on the tree for our{' '}
           <strong>Driver Uncle, Helper &amp; Shuttle Friends</strong>.
         </p>
+
+        {/* Festive Christmas Countdown Tiles */}
+        <div className="xmas-countdown-wrap" aria-label="Countdown to Christmas">
+          <div className="xmas-countdown-title">
+            <span>🎄</span>
+            <span>Countdown to Christmas</span>
+            <span>✨</span>
+          </div>
+          <div className="xmas-countdown-grid">
+            <div className="xmas-time-box">
+              <div className="xmas-time-num">{countdown.days}</div>
+              <div className="xmas-time-label">Days</div>
+            </div>
+            <span className="xmas-time-sep">:</span>
+            <div className="xmas-time-box">
+              <div className="xmas-time-num">{countdown.hours}</div>
+              <div className="xmas-time-label">Hrs</div>
+            </div>
+            <span className="xmas-time-sep">:</span>
+            <div className="xmas-time-box">
+              <div className="xmas-time-num">{countdown.mins}</div>
+              <div className="xmas-time-label">Mins</div>
+            </div>
+            <span className="xmas-time-sep">:</span>
+            <div className="xmas-time-box">
+              <div className="xmas-time-num">{countdown.secs}</div>
+              <div className="xmas-time-label">Secs</div>
+            </div>
+          </div>
+        </div>
       </section>
 
       <section className="steps-strip" aria-label="How it works">
