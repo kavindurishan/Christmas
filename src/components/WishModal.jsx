@@ -101,65 +101,11 @@ export function WishModal({ shuttle, onClose, onCreated }) {
 
           {/* Santa below the curved text */}
           <div className="santa-illustration-wrap" aria-hidden="true">
-            <svg viewBox="0 0 140 130" width="150" height="138">
-              <defs>
-                <radialGradient id="santaAura" cx="50%" cy="50%" r="50%">
-                  <stop offset="0%" stopColor="#fde68a" stopOpacity="0.48" />
-                  <stop offset="100%" stopColor="#fde68a" stopOpacity="0" />
-                </radialGradient>
-              </defs>
-              <circle cx="70" cy="65" r="58" fill="url(#santaAura)" />
-
-              {/* Twinkling stars */}
-              <path d="M20 30 L22 35 L27 37 L22 39 L20 44 L18 39 L13 37 L18 35 Z" fill="#fde68a" />
-              <path d="M120 26 L122 31 L127 33 L122 35 L120 40 L118 35 L113 33 L118 31 Z" fill="#fde68a" />
-              <circle cx="115" cy="78" r="2.5" fill="#fcd34d" />
-              <circle cx="25" cy="82" r="2.5" fill="#fcd34d" />
-
-              {/* Waving arm */}
-              <g className="santa-wave-arm">
-                <path
-                  d="M 96 86 Q 114 74 116 58"
-                  fill="none"
-                  stroke="#dc2626"
-                  strokeWidth="12"
-                  strokeLinecap="round"
-                />
-                <circle cx="116" cy="56" r="7" fill="#ffffff" />
-                <circle cx="116" cy="52" r="6" fill="#fecdd3" />
-              </g>
-
-              {/* Body */}
-              <path d="M 38 118 C 38 88, 102 88, 102 118 Z" fill="#dc2626" />
-              <rect x="64" y="92" width="12" height="26" fill="#ffffff" rx="2" />
-              <rect x="40" y="106" width="60" height="7" fill="#1f2937" rx="2" />
-              <rect x="64" y="104" width="12" height="11" fill="none" stroke="#fcd34d" strokeWidth="2.5" rx="2" />
-
-              {/* Face */}
-              <circle cx="70" cy="64" r="22" fill="#fed7aa" />
-              <circle cx="57" cy="67" r="4" fill="#fb7185" opacity="0.55" />
-              <circle cx="83" cy="67" r="4" fill="#fb7185" opacity="0.55" />
-              <circle cx="62" cy="60" r="2.4" fill="#1f2937" />
-              <circle cx="78" cy="60" r="2.4" fill="#1f2937" />
-              <circle cx="63" cy="59" r="0.8" fill="#ffffff" />
-              <circle cx="79" cy="59" r="0.8" fill="#ffffff" />
-
-              {/* Beard & Mustache */}
-              <path
-                d="M 48 66 Q 48 96 70 98 Q 92 96 92 66 Q 82 76 70 76 Q 58 76 48 66 Z"
-                fill="#ffffff"
-              />
-              <path
-                d="M 56 68 Q 63 64 70 68 Q 77 64 84 68 Q 77 74 70 71 Q 63 74 56 68 Z"
-                fill="#f8fafc"
-              />
-              <circle cx="70" cy="65" r="3.6" fill="#f43f5e" />
-
-              {/* Santa Hat */}
-              <path d="M 46 52 Q 66 16 98 34 Q 88 46 92 52 Z" fill="#ef4444" />
-              <rect x="44" y="47" width="52" height="10" rx="5" fill="#ffffff" />
-              <circle cx="101" cy="35" r="7" fill="#ffffff" />
-            </svg>
+            <img
+              src="/santa-claus.jpg"
+              alt=""
+              className="santa-claus-img"
+            />
           </div>
 
           <p className="santa-frameless-text">
