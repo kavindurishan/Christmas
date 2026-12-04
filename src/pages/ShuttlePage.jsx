@@ -22,14 +22,31 @@ export function ShuttlePage() {
       navigate('/shuttle/panadura', { replace: true });
       return;
     }
+    let active = true;
     setLoading(true);
-    fetch(`/api/wishes/${shuttleId}`)
-      .then((res) => res.json())
-      .then((data) => {
-        setWishes(data.wishes || []);
-        setLoading(false);
-      })
-      .catch(() => setLoading(false));
+
+    const loadShuttleWishes = () => {
+      fetch(`/api/wishes/${shuttleId}`, { cache: 'no-store' })
+        .then((res) => (res.ok ? res.json() : null))
+        .then((data) => {
+          if (!active || !data) return;
+          setWishes(data.wishes || []);
+          setLoading(false);
+        })
+        .catch(() => {
+          if (active) setLoading(false);
+        });
+    };
+
+    loadShuttleWishes();
+    const interval = setInterval(loadShuttleWishes, 4000);
+    window.addEventListener('focus', loadShuttleWishes);
+
+    return () => {
+      active = false;
+      clearInterval(interval);
+      window.removeEventListener('focus', loadShuttleWishes);
+    };
   }, [shuttleId, navigate]);
 
   async function handleReact(wishId, type) {

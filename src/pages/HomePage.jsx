@@ -16,15 +16,30 @@ export function HomePage() {
   const [shuttleFilter, setShuttleFilter] = useState('all');
 
   useEffect(() => {
-    fetch('/api/wishes')
-      .then((res) => res.json())
-      .then((data) => {
-        setAllWishes(data?.wishes || []);
-        if (data?.stats) {
-          setStats(data.stats);
-        }
-      })
-      .catch(() => {});
+    let active = true;
+
+    const loadAllWishes = () => {
+      fetch('/api/wishes', { cache: 'no-store' })
+        .then((res) => (res.ok ? res.json() : null))
+        .then((data) => {
+          if (!active || !data) return;
+          setAllWishes(data.wishes || []);
+          if (data.stats) {
+            setStats(data.stats);
+          }
+        })
+        .catch(() => {});
+    };
+
+    loadAllWishes();
+    const interval = setInterval(loadAllWishes, 4000);
+    window.addEventListener('focus', loadAllWishes);
+
+    return () => {
+      active = false;
+      clearInterval(interval);
+      window.removeEventListener('focus', loadAllWishes);
+    };
   }, []);
 
   async function handleReact(wishId, type) {
