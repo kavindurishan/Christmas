@@ -123,7 +123,6 @@ export function HomePage() {
                   </span>
                 </div>
                 <div className="shuttle-route">{shuttle.route}</div>
-                <div className="shuttle-tagline">{shuttle.tagline}</div>
                 <p className="shuttle-desc">{shuttle.description}</p>
 
                 {latest && (
