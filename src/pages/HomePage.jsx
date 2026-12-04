@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Sparkles, TreePine, ArrowRight } from 'lucide-react';
+import { TreePine, ArrowRight } from 'lucide-react';
 import { SHUTTLES } from '../data/shuttles';
 
 function getChristmasCountdownParts() {
@@ -89,10 +89,6 @@ export function HomePage() {
       </div>
 
       <section className="hero" style={{ marginTop: 0 }}>
-        <div className="hero-badge">
-          <Sparkles size={14} />
-          <span>For Our Shuttle Drivers &amp; Crew</span>
-        </div>
         <h1 className="festive-font">
           Wishes to our <span className="text-gold">Santa</span>
         </h1>
