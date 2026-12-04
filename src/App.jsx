@@ -94,43 +94,9 @@ export function App() {
                     }}
                   />
 
-                  <div
-                    style={{
-                      display: 'inline-flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      gap: 8,
-                      flexWrap: 'wrap',
-                    }}
-                  >
-                    <h3 style={{ margin: 0, fontSize: '1.28rem', fontWeight: 800, color: '#0f172a' }}>
-                      KRM Technologies
-                    </h3>
-                    <span
-                      style={{
-                        display: 'inline-flex',
-                        alignItems: 'center',
-                        gap: 5,
-                        padding: '2px 9px',
-                        borderRadius: 999,
-                        background: '#ecfdf5',
-                        border: '1px solid #a7f3d0',
-                        color: '#047857',
-                        fontSize: '0.72rem',
-                        fontWeight: 700,
-                      }}
-                    >
-                      <span
-                        style={{
-                          width: 6,
-                          height: 6,
-                          borderRadius: '50%',
-                          background: '#10b981',
-                        }}
-                      />
-                      Available
-                    </span>
-                  </div>
+                  <h3 style={{ margin: 0, fontSize: '1.28rem', fontWeight: 800, color: '#0f172a' }}>
+                    KRM Technologies
+                  </h3>
                   <div style={{ fontSize: '0.84rem', color: '#2563eb', fontWeight: 600, marginTop: 4 }}>
                     A Technology Division of KRM Group
                   </div>
