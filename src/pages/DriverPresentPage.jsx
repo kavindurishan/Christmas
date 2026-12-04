@@ -77,7 +77,7 @@ export function DriverPresentPage() {
             To: {current.recipient}
           </div>
           <p className="present-quote">“{current.message}”</p>
-          <div style={{ fontWeight: 700, fontSize: '1.05rem', color: 'var(--blue-primary)' }}>
+          <div style={{ fontWeight: 700, fontSize: '1.05rem', color: 'var(--gold)' }}>
             — {current.author} {current.batch ? `(${current.batch})` : ''}
           </div>
 

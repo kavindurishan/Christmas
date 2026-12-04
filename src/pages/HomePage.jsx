@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Sparkles, TreePine, ArrowRight } from 'lucide-react';
+import { ArrowRight, MapPin, Sparkles, TreePine } from 'lucide-react';
 import { CARD_COLORS, ORNAMENTS, SHUTTLES } from '../data/shuttles';
 import { ChristmasTree } from '../components/ChristmasTree';
 import { WishDetailModal } from '../components/WishDetailModal';
@@ -77,47 +77,106 @@ export function HomePage() {
 
   const getEmoji = (id) => ORNAMENTS.find((o) => o.id === id)?.emoji || '🎄';
   const getBorderColor = (id) =>
-    CARD_COLORS.find((c) => c.id === id)?.border || '#1d4ed8';
+    CARD_COLORS.find((c) => c.id === id)?.border || '#f5cb6c';
 
   return (
     <div>
-      <section className="hero" style={{ marginTop: 18 }}>
-        <div className="hero-badge">
-          <Sparkles size={14} />
-          <span>SLIIT Shuttle Christmas 2026</span>
+      {/* Clean Editorial Navbar */}
+      <nav className="navbar">
+        <Link to="/" className="nav-brand">
+          <span>🎄</span>
+          <span>Wishes to our Santa</span>
+        </Link>
+
+        <div className="nav-links">
+          <a href="#top" className="nav-link active">
+            Home
+          </a>
+          <a href="#wish-tree" className="nav-link">
+            Wish Tree
+          </a>
+          <Link to="/shuttle/panadura" className="nav-link">
+            Panadura
+          </Link>
+          <Link to="/shuttle/negombo" className="nav-link">
+            Negombo
+          </Link>
         </div>
-        <h1 className="festive-font">Wishes to our Santa</h1>
-        <p>
-          Select your shuttle below to hang your Christmas wish ornament on the
-          tree for our <strong>Driver Uncle, Helper &amp; Friends</strong>.
-        </p>
+
+        <a href="#shuttles" className="btn btn-gold" style={{ padding: '9px 18px', fontSize: '0.84rem' }}>
+          <span>🎄 Hang a Wish</span>
+          <ArrowRight size={15} />
+        </a>
+      </nav>
+
+      {/* Hero Section */}
+      <section id="top" className="hero-editorial">
+        <div>
+          <div className="eyebrow">SLIIT Shuttle Christmas 2026</div>
+          <h1 className="festive-font">
+            Wishes to our <span className="text-gold">Santa</span>
+          </h1>
+          <p>
+            A winter tribute for the drivers who get us to SLIIT safely every
+            single day. Pick your shuttle, hang an ornament on our tree, and
+            share your gratitude.
+          </p>
+          <div className="hero-cta-row">
+            <a href="#shuttles" className="btn btn-gold">
+              <TreePine size={17} />
+              <span>Choose Your Shuttle</span>
+              <ArrowRight size={16} />
+            </a>
+            <a href="#wish-tree" className="btn btn-ghost">
+              <Sparkles size={16} />
+              <span>View Wish Tree ({stats.total.count})</span>
+            </a>
+          </div>
+        </div>
+        <div aria-hidden="true" style={{ minHeight: 190 }} />
       </section>
 
-      {/* Merged Live Calculation Bar */}
-      <section className="stats-bar" aria-label="Shuttle Wish Statistics">
-        <div className="stat-card">
-          <div className="stat-value">{stats.total.count}</div>
-          <div className="stat-label">Total Wishes</div>
-        </div>
-        <div className="stat-card">
-          <div className="stat-value">{stats.panadura.count}</div>
-          <div className="stat-label">Panadura Shuttle</div>
-        </div>
-        <div className="stat-card">
-          <div className="stat-value">{stats.negombo.count}</div>
-          <div className="stat-label">Negombo Shuttle</div>
-        </div>
-        <div className="stat-card">
-          <div className="stat-value">{stats.total.driverCount}</div>
-          <div className="stat-label">For Driver Uncle</div>
-        </div>
-        <div className="stat-card">
-          <div className="stat-value">{stats.total.reactions}</div>
-          <div className="stat-label">Reactions</div>
-        </div>
-      </section>
+      <div className="section-divider" />
 
-      <div className="home-showcase">
+      {/* Section 2: Community Wish Tree + Merged Stats */}
+      <section id="wish-tree" className="tree-feature-section">
+        <div>
+          <div className="eyebrow">Community Wish Tree</div>
+          <h2 className="section-title festive-font">
+            A Season of Joy, Gratitude and{' '}
+            <span className="text-gold">Wishes</span>
+          </h2>
+          <p className="section-desc">
+            Every wish posted from the <strong>Panadura</strong> and{' '}
+            <strong>Negombo</strong> shuttles merges onto this tree as a
+            glowing ornament. Tap any ornament to read a student&apos;s message.
+          </p>
+
+          <div className="stats-grid-compact">
+            <div className="stat-tile">
+              <div className="stat-value">{stats.total.count}</div>
+              <div className="stat-label">Total Wishes</div>
+            </div>
+            <div className="stat-tile">
+              <div className="stat-value">{stats.panadura.count}</div>
+              <div className="stat-label">Panadura</div>
+            </div>
+            <div className="stat-tile">
+              <div className="stat-value">{stats.negombo.count}</div>
+              <div className="stat-label">Negombo</div>
+            </div>
+            <div className="stat-tile">
+              <div className="stat-value">{stats.total.driverCount}</div>
+              <div className="stat-label">For Driver</div>
+            </div>
+          </div>
+
+          <a href="#shuttles" className="btn btn-ghost">
+            <span>Add Your Ornament</span>
+            <ArrowRight size={16} />
+          </a>
+        </div>
+
         <aside className="tree-frameless">
           <ChristmasTree
             wishes={allWishes}
@@ -125,12 +184,29 @@ export function HomePage() {
           />
           <p className="tree-panel-hint">
             {allWishes.length === 0
-              ? 'The tree is ready and waiting — select your shuttle to hang the first ornament!'
-              : `Click any of the ${allWishes.length} ornaments on the tree to read the wish.`}
+              ? 'The tree starts empty — select your shuttle below to hang the first ornament.'
+              : `${allWishes.length} ornaments hanging from Panadura & Negombo shuttles.`}
           </p>
         </aside>
+      </section>
 
-        <section className="shuttle-stack">
+      <div className="section-divider" />
+
+      {/* Section 3: Choose Your Shuttle */}
+      <section id="shuttles" style={{ padding: '16px 0 12px' }}>
+        <div className="section-header-row">
+          <div>
+            <div className="eyebrow">Choose Your Route</div>
+            <h2 className="section-title festive-font" style={{ marginBottom: 0 }}>
+              Select Your <span className="text-gold">SLIIT Shuttle</span>
+            </h2>
+          </div>
+          <span className="wish-count-pill">
+            ❤️ {stats.total.reactions} Total Reactions
+          </span>
+        </div>
+
+        <div className="shuttle-grid">
           {shuttleList.map((shuttle) => {
             const sStats = stats[shuttle.id] || { count: 0, driverCount: 0 };
             return (
@@ -141,34 +217,37 @@ export function HomePage() {
               >
                 <div>
                   <div className="shuttle-card-top">
-                    <div className="shuttle-icon">🚌</div>
+                    <span className="shuttle-badge">
+                      <MapPin size={13} />
+                      <span>{shuttle.route}</span>
+                    </span>
                     <span className="wish-count-pill">
                       {sStats.count} {sStats.count === 1 ? 'Wish' : 'Wishes'}
                     </span>
                   </div>
-                  <h2>{shuttle.name}</h2>
-                  <div className="shuttle-route">{shuttle.route}</div>
+                  <h3>{shuttle.name}</h3>
                   <div className="shuttle-tagline">{shuttle.tagline}</div>
                   <p className="shuttle-desc">{shuttle.description}</p>
                 </div>
 
-                <div className="btn btn-primary" style={{ width: '100%' }}>
-                  <TreePine size={18} />
-                  <span>Open {shuttle.name} &amp; Add Wish</span>
-                  <ArrowRight size={17} />
+                <div className="shuttle-card-footer">
+                  <span>Open {shuttle.name} &amp; Hang Wish</span>
+                  <span className="btn-circle">
+                    <ArrowRight size={16} />
+                  </span>
                 </div>
               </Link>
             );
           })}
-        </section>
-      </div>
+        </div>
+      </section>
 
-      {/* Merged Wishes Feed across both shuttles */}
+      {/* Section 4: Merged Wish Wall */}
       {allWishes.length > 0 && (
         <section style={{ marginTop: 48 }}>
           <div className="wall-header">
-            <h2 style={{ margin: 0, fontSize: '1.4rem', color: '#ffffff' }}>
-              All Shuttle Wishes ({visibleWishes.length})
+            <h2 className="festive-font" style={{ margin: 0, fontSize: '2rem', color: '#ffffff' }}>
+              All Shuttle <span className="text-gold">Wishes</span> ({visibleWishes.length})
             </h2>
             <div className="filter-pills">
               {[
@@ -235,6 +314,26 @@ export function HomePage() {
           </div>
         </section>
       )}
+
+      {/* Footer Banner */}
+      <footer className="footer-banner">
+        <div>
+          <div style={{ fontWeight: 800, fontSize: '1.05rem', color: '#ffffff' }}>
+            🎄 SLIIT Shuttles • Wishes to our Santa
+          </div>
+          <div style={{ fontSize: '0.84rem', color: 'var(--text-muted)', marginTop: 2 }}>
+            Panadura &amp; Negombo Shuttle Christmas Tribute 2026
+          </div>
+        </div>
+        <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
+          <Link to="/shuttle/panadura" className="btn btn-ghost" style={{ padding: '8px 16px', fontSize: '0.84rem' }}>
+            Panadura Tree
+          </Link>
+          <Link to="/shuttle/negombo" className="btn btn-ghost" style={{ padding: '8px 16px', fontSize: '0.84rem' }}>
+            Negombo Tree
+          </Link>
+        </div>
+      </footer>
 
       {selectedWish && (
         <WishDetailModal

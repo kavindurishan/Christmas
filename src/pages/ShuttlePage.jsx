@@ -145,8 +145,8 @@ export function ShuttlePage() {
             </span>
             <button
               type="button"
-              className="btn btn-white"
-              style={{ padding: '6px 14px', fontSize: '0.82rem' }}
+              className="btn btn-gold"
+              style={{ padding: '7px 15px', fontSize: '0.82rem' }}
               onClick={() => setShowAddModal(true)}
             >
               + Add Wish
