@@ -24,7 +24,36 @@ export function Snowfall() {
   return (
     <>
       <div className="night-sky-backdrop no-print" aria-hidden="true">
-        <div className="sky-moon" />
+        {/* Realistic textured Full Moon */}
+        <svg className="sky-moon-real" viewBox="0 0 120 120">
+          <defs>
+            <radialGradient id="realMoonGrad" cx="38%" cy="35%" r="65%">
+              <stop offset="0%" stopColor="#fffef5" />
+              <stop offset="55%" stopColor="#fef3c7" />
+              <stop offset="85%" stopColor="#fde68a" />
+              <stop offset="100%" stopColor="#d9b96b" />
+            </radialGradient>
+            <clipPath id="moonClip">
+              <circle cx="60" cy="60" r="54" />
+            </clipPath>
+          </defs>
+          <circle cx="60" cy="60" r="54" fill="url(#realMoonGrad)" />
+          {/* Lunar maria & crater shading */}
+          <g clipPath="url(#moonClip)" opacity="0.24" fill="#92713a">
+            <ellipse cx="42" cy="44" rx="18" ry="14" transform="rotate(-15 42 44)" />
+            <ellipse cx="74" cy="48" rx="14" ry="18" transform="rotate(20 74 48)" />
+            <ellipse cx="56" cy="76" rx="20" ry="11" transform="rotate(8 56 76)" />
+            <circle cx="34" cy="68" r="8" />
+            <circle cx="80" cy="76" r="6" />
+            <circle cx="58" cy="30" r="5" />
+          </g>
+          <g clipPath="url(#moonClip)" opacity="0.18" fill="#785a28">
+            <circle cx="48" cy="52" r="4" />
+            <circle cx="68" cy="62" r="3.5" />
+            <circle cx="40" cy="74" r="2.5" />
+            <circle cx="75" cy="38" r="3" />
+          </g>
+        </svg>
         {stars.map((s) => (
           <span
             key={s.id}

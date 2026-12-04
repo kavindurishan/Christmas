@@ -28,9 +28,8 @@ body {
   padding: 0;
   min-height: 100%;
   background:
-    radial-gradient(circle at 84% 9%, rgba(254, 240, 138, 0.16) 0%, transparent 30%),
-    radial-gradient(circle at 18% 22%, rgba(56, 189, 248, 0.13) 0%, transparent 45%),
-    linear-gradient(180deg, var(--bg-sky-top) 0%, var(--bg-sky-mid) 48%, var(--bg-sky-bot) 100%);
+    linear-gradient(180deg, rgba(4, 16, 40, 0.55) 0%, rgba(7, 26, 62, 0.45) 52%, rgba(4, 14, 36, 0.68) 100%),
+    url('/christmas-bg.jpg') center center / cover no-repeat fixed;
   color: var(--text-main);
   font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
   -webkit-font-smoothing: antialiased;
@@ -61,16 +60,15 @@ button {
   overflow: hidden;
 }
 
-.sky-moon {
+.sky-moon-real {
   position: absolute;
-  top: 38px;
-  right: 8%;
-  width: 78px;
-  height: 78px;
+  top: 34px;
+  right: 7%;
+  width: 92px;
+  height: 92px;
   border-radius: 50%;
-  background: radial-gradient(circle at 35% 35%, #fffbeb 0%, #fef08a 58%, #fde047 100%);
-  box-shadow: 0 0 42px rgba(254, 240, 138, 0.55), 0 0 90px rgba(254, 240, 138, 0.22);
-  opacity: 0.9;
+  filter: drop-shadow(0 0 28px rgba(254, 240, 138, 0.65)) drop-shadow(0 0 70px rgba(254, 240, 138, 0.25));
+  opacity: 0.94;
 }
 
 .sky-star {
