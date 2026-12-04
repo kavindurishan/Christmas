@@ -113,13 +113,12 @@ export function HomePage() {
               className="shuttle-card"
             >
               <div>
-                <div className="shuttle-card-top">
-                  <div className="shuttle-icon">🚌</div>
+                <div className="shuttle-card-top" style={{ marginBottom: 8 }}>
+                  <h2 style={{ margin: 0 }}>{shuttle.name}</h2>
                   <span className="wish-count-pill">
                     🎄 {counts[shuttle.id]} Wishes
                   </span>
                 </div>
-                <h2>{shuttle.name}</h2>
                 <div className="shuttle-route">{shuttle.route}</div>
                 <div className="shuttle-tagline">{shuttle.tagline}</div>
                 <p className="shuttle-desc">{shuttle.description}</p>
