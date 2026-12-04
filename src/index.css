@@ -595,38 +595,44 @@ button {
 }
 
 .wish-card {
-  --card-accent: #fcd34d;
-  --card-border: #fcd34d;
+  --card-accent: #b91c1c;
+  --card-border: #f87171;
   position: relative;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   height: 236px;
-  padding: 20px 20px 16px;
-  border-radius: 18px;
+  padding: 20px 18px 16px;
+  border-radius: 20px;
   background:
-    radial-gradient(circle at 100% 0%, color-mix(in srgb, var(--card-border) 14%, transparent) 0%, transparent 60%),
-    linear-gradient(155deg, rgba(255, 255, 255, 0.085) 0%, rgba(28, 6, 9, 0.62) 100%);
-  backdrop-filter: blur(14px);
-  color: var(--text-light);
-  border: 1px solid rgba(252, 211, 77, 0.22);
+    radial-gradient(circle at 100% 0%, color-mix(in srgb, var(--card-border) 14%, transparent) 0%, transparent 55%),
+    linear-gradient(165deg, #ffffff 0%, #fffaf7 100%);
+  color: var(--text-dark);
+  border: 1px solid color-mix(in srgb, var(--card-border) 30%, #f1e4e4);
   box-shadow:
-    0 14px 30px rgba(18, 2, 4, 0.36),
-    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    0 14px 32px rgba(36, 4, 6, 0.34),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
   overflow: hidden;
   cursor: pointer;
-  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease, background 0.22s ease;
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+.wish-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 5px;
+  background: linear-gradient(90deg, var(--card-accent), var(--card-border));
 }
 
 .wish-card:hover {
-  transform: translateY(-3px);
-  border-color: rgba(252, 211, 77, 0.48);
-  background:
-    radial-gradient(circle at 100% 0%, color-mix(in srgb, var(--card-border) 20%, transparent) 0%, transparent 60%),
-    linear-gradient(155deg, rgba(255, 255, 255, 0.12) 0%, rgba(34, 7, 11, 0.72) 100%);
+  transform: translateY(-4px);
+  border-color: color-mix(in srgb, var(--card-border) 65%, #ffffff);
   box-shadow:
-    0 20px 40px rgba(18, 2, 4, 0.5),
-    0 0 0 1px rgba(252, 211, 77, 0.15);
+    0 20px 42px rgba(36, 4, 6, 0.48),
+    0 0 0 1px color-mix(in srgb, var(--card-border) 25%, transparent);
 }
 
 .wish-card-body {
@@ -638,39 +644,40 @@ button {
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  margin-bottom: 14px;
+  margin-bottom: 12px;
 }
 
 .wish-recipient {
-  font-size: 0.68rem;
-  font-weight: 700;
+  font-size: 0.72rem;
+  font-weight: 800;
   text-transform: uppercase;
-  letter-spacing: 0.09em;
-  padding: 4px 10px;
+  letter-spacing: 0.05em;
+  padding: 5px 11px;
   border-radius: 999px;
-  background: rgba(252, 211, 77, 0.1);
-  color: #fde68a;
-  border: 1px solid rgba(252, 211, 77, 0.28);
+  background: color-mix(in srgb, var(--card-border) 15%, #ffffff);
+  color: var(--card-accent);
+  border: 1px solid color-mix(in srgb, var(--card-border) 35%, transparent);
 }
 
 .wish-ornament-badge {
-  width: 30px;
-  height: 30px;
+  width: 36px;
+  height: 36px;
   flex-shrink: 0;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   border-radius: 50%;
-  color: #fcd34d;
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(252, 211, 77, 0.24);
+  font-size: 1.2rem;
+  background: color-mix(in srgb, var(--card-border) 16%, #ffffff);
+  border: 1.5px solid color-mix(in srgb, var(--card-border) 40%, transparent);
+  box-shadow: 0 3px 8px color-mix(in srgb, var(--card-accent) 14%, transparent);
 }
 
 .wish-message {
   position: relative;
   font-size: 0.94rem;
-  line-height: 1.62;
-  color: rgba(255, 250, 248, 0.92);
+  line-height: 1.55;
+  color: #1f2937;
   margin: 0 0 12px;
   display: -webkit-box;
   -webkit-line-clamp: 4;
@@ -685,7 +692,7 @@ button {
   justify-content: space-between;
   gap: 10px;
   padding-top: 12px;
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  border-top: 1.5px dashed color-mix(in srgb, var(--card-border) 32%, #e2e8f0);
 }
 
 .wish-author-wrap {
@@ -695,17 +702,32 @@ button {
   min-width: 0;
 }
 
+.wish-author-avatar {
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: #ffffff;
+  background: linear-gradient(135deg, var(--card-accent), var(--card-border));
+  box-shadow: 0 2px 6px color-mix(in srgb, var(--card-accent) 28%, transparent);
+}
+
 .wish-author {
   font-size: 0.84rem;
-  font-weight: 700;
-  color: #ffffff;
-  line-height: 1.25;
+  font-weight: 800;
+  color: var(--text-dark);
+  line-height: 1.2;
 }
 
 .wish-batch {
-  font-size: 0.72rem;
+  font-size: 0.73rem;
   font-weight: 600;
-  color: rgba(254, 205, 211, 0.72);
+  color: var(--text-muted);
   margin-top: 2px;
 }
 
@@ -718,30 +740,22 @@ button {
 .react-btn {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: 4px;
   padding: 5px 10px;
   border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  background: rgba(255, 255, 255, 0.06);
-  color: rgba(255, 250, 248, 0.9);
-  font-size: 0.76rem;
+  border: 1px solid #e2e8f0;
+  background: #ffffff;
+  color: var(--text-dark);
+  font-size: 0.78rem;
   font-weight: 700;
-  transition: transform 0.14s ease, background 0.14s ease, border-color 0.14s ease, color 0.14s ease;
-}
-
-.react-icon-heart {
-  color: #fda4af;
-}
-
-.react-icon-tree {
-  color: #6ee7b7;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+  transition: transform 0.14s ease, background 0.14s ease, border-color 0.14s ease;
 }
 
 .react-btn:hover {
   transform: translateY(-1px);
-  background: rgba(252, 211, 77, 0.14);
-  border-color: rgba(252, 211, 77, 0.42);
-  color: #ffffff;
+  background: color-mix(in srgb, var(--card-border) 12%, #ffffff);
+  border-color: var(--card-border);
 }
 
 .react-btn:active {
@@ -1358,26 +1372,7 @@ button {
     white-space: pre-wrap !important;
     font-size: 0.86rem !important;
     line-height: 1.5 !important;
-    color: #1f2937 !important;
     margin-bottom: 10px !important;
-  }
-
-  .keepsake-card .wish-recipient {
-    background: #fef2f2 !important;
-    color: #991b1b !important;
-    border-color: #fecaca !important;
-  }
-
-  .keepsake-card .wish-footer {
-    border-top-color: #e5e7eb !important;
-  }
-
-  .keepsake-card .wish-author {
-    color: #1f1214 !important;
-  }
-
-  .keepsake-card .wish-batch {
-    color: #6b4c50 !important;
   }
 
   .print-keepsake-footer {
