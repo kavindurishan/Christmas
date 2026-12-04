@@ -64,41 +64,64 @@ export function WishModal({ shuttle, onClose, onCreated }) {
     return (
       <div className="modal-backdrop" onClick={onClose}>
         <div
-          className="modal-card santa-popup-card"
+          className="santa-frameless-wrap"
           onClick={(e) => e.stopPropagation()}
         >
-          <div className="santa-popup-ribbon" />
-          <button
-            type="button"
-            className="icon-close santa-popup-close"
-            onClick={onClose}
-            aria-label="Close"
+          {/* Curved "Merry Christmas!" */}
+          <svg
+            viewBox="0 0 340 105"
+            className="santa-curved-heading"
+            role="img"
+            aria-label="Merry Christmas!"
           >
-            <X size={18} />
-          </button>
+            <defs>
+              <path id="merryCurve" d="M 24 94 Q 170 14 316 94" fill="none" />
+              <linearGradient id="merryGoldGrad" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stopColor="#fde68a" />
+                <stop offset="50%" stopColor="#fcd34d" />
+                <stop offset="100%" stopColor="#fbbf24" />
+              </linearGradient>
+              <filter id="merryTextGlow" x="-15%" y="-25%" width="130%" height="150%">
+                <feDropShadow dx="0" dy="3" stdDeviation="5" floodColor="#f59e0b" floodOpacity="0.5" />
+              </filter>
+            </defs>
+            <text
+              className="festive-font"
+              fontSize="44"
+              fontWeight="700"
+              fill="url(#merryGoldGrad)"
+              filter="url(#merryTextGlow)"
+              letterSpacing="1.5"
+            >
+              <textPath href="#merryCurve" startOffset="50%" textAnchor="middle">
+                Merry Christmas!
+              </textPath>
+            </text>
+          </svg>
 
+          {/* Santa below the curved text */}
           <div className="santa-illustration-wrap" aria-hidden="true">
-            <svg viewBox="0 0 140 130" width="128" height="118">
+            <svg viewBox="0 0 140 130" width="150" height="138">
               <defs>
                 <radialGradient id="santaAura" cx="50%" cy="50%" r="50%">
-                  <stop offset="0%" stopColor="#fde68a" stopOpacity="0.55" />
+                  <stop offset="0%" stopColor="#fde68a" stopOpacity="0.48" />
                   <stop offset="100%" stopColor="#fde68a" stopOpacity="0" />
                 </radialGradient>
               </defs>
-              <circle cx="70" cy="65" r="56" fill="url(#santaAura)" />
+              <circle cx="70" cy="65" r="58" fill="url(#santaAura)" />
 
               {/* Twinkling stars */}
-              <path d="M22 30 L24 35 L29 37 L24 39 L22 44 L20 39 L15 37 L20 35 Z" fill="#f59e0b" />
-              <path d="M118 26 L120 31 L125 33 L120 35 L118 40 L116 35 L111 33 L116 31 Z" fill="#f59e0b" />
-              <circle cx="114" cy="78" r="2.5" fill="#fbbf24" />
-              <circle cx="26" cy="82" r="2.5" fill="#fbbf24" />
+              <path d="M20 30 L22 35 L27 37 L22 39 L20 44 L18 39 L13 37 L18 35 Z" fill="#fde68a" />
+              <path d="M120 26 L122 31 L127 33 L122 35 L120 40 L118 35 L113 33 L118 31 Z" fill="#fde68a" />
+              <circle cx="115" cy="78" r="2.5" fill="#fcd34d" />
+              <circle cx="25" cy="82" r="2.5" fill="#fcd34d" />
 
               {/* Waving arm */}
               <g className="santa-wave-arm">
                 <path
                   d="M 96 86 Q 114 74 116 58"
                   fill="none"
-                  stroke="#b91c1c"
+                  stroke="#dc2626"
                   strokeWidth="12"
                   strokeLinecap="round"
                 />
@@ -107,17 +130,15 @@ export function WishModal({ shuttle, onClose, onCreated }) {
               </g>
 
               {/* Body */}
-              <path d="M 38 118 C 38 88, 102 88, 102 118 Z" fill="#b91c1c" />
+              <path d="M 38 118 C 38 88, 102 88, 102 118 Z" fill="#dc2626" />
               <rect x="64" y="92" width="12" height="26" fill="#ffffff" rx="2" />
               <rect x="40" y="106" width="60" height="7" fill="#1f2937" rx="2" />
               <rect x="64" y="104" width="12" height="11" fill="none" stroke="#fcd34d" strokeWidth="2.5" rx="2" />
 
               {/* Face */}
               <circle cx="70" cy="64" r="22" fill="#fed7aa" />
-              {/* Rosy cheeks */}
               <circle cx="57" cy="67" r="4" fill="#fb7185" opacity="0.55" />
               <circle cx="83" cy="67" r="4" fill="#fb7185" opacity="0.55" />
-              {/* Eyes */}
               <circle cx="62" cy="60" r="2.4" fill="#1f2937" />
               <circle cx="78" cy="60" r="2.4" fill="#1f2937" />
               <circle cx="63" cy="59" r="0.8" fill="#ffffff" />
@@ -132,27 +153,23 @@ export function WishModal({ shuttle, onClose, onCreated }) {
                 d="M 56 68 Q 63 64 70 68 Q 77 64 84 68 Q 77 74 70 71 Q 63 74 56 68 Z"
                 fill="#f8fafc"
               />
-              {/* Nose */}
               <circle cx="70" cy="65" r="3.6" fill="#f43f5e" />
 
               {/* Santa Hat */}
-              <path d="M 46 52 Q 66 16 98 34 Q 88 46 92 52 Z" fill="#dc2626" />
+              <path d="M 46 52 Q 66 16 98 34 Q 88 46 92 52 Z" fill="#ef4444" />
               <rect x="44" y="47" width="52" height="10" rx="5" fill="#ffffff" />
               <circle cx="101" cy="35" r="7" fill="#ffffff" />
             </svg>
           </div>
 
-          <div className="santa-popup-pill">Wish Hung Successfully</div>
-          <h2 className="festive-font santa-popup-title">Merry Christmas!</h2>
-          <p className="santa-popup-text">
+          <p className="santa-frameless-text">
             Ho Ho Ho, <strong>{submittedWish.author}</strong>! Your wish is now glowing on the{' '}
             <strong>{shuttle.name}</strong> Christmas Tree.
           </p>
 
           <button
             type="button"
-            className="btn btn-primary"
-            style={{ width: '100%', marginTop: 6 }}
+            className="btn btn-gold"
             onClick={onClose}
           >
             <span>View on Tree 🎄</span>

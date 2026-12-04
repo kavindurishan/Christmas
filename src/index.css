@@ -970,36 +970,29 @@ button {
   background: #fef2f2;
 }
 
-/* Santa Merry Christmas Success Popup */
-.santa-popup-card {
-  position: relative;
-  max-width: 420px;
+/* Santa Merry Christmas Frameless Celebration */
+.santa-frameless-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   text-align: center;
-  padding: 28px 24px 24px;
-  overflow: hidden;
-  background: linear-gradient(165deg, #ffffff 0%, #fff7f5 100%);
-  border: 1.5px solid #fecaca;
+  max-width: 390px;
+  width: 100%;
+  padding: 12px 16px;
 }
 
-.santa-popup-ribbon {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 6px;
-  background: linear-gradient(90deg, #b91c1c, #fcd34d, #15803d, #fcd34d, #b91c1c);
-}
-
-.santa-popup-close {
-  position: absolute;
-  top: 16px;
-  right: 16px;
+.santa-curved-heading {
+  width: 100%;
+  max-width: 340px;
+  height: auto;
+  overflow: visible;
+  margin-bottom: -14px;
 }
 
 .santa-illustration-wrap {
   display: flex;
   justify-content: center;
-  margin: 4px auto 6px;
+  margin: 0 auto 10px;
 }
 
 @keyframes santaWave {
@@ -1018,32 +1011,17 @@ button {
   animation: santaWave 1.1s ease-in-out infinite;
 }
 
-.santa-popup-pill {
-  display: inline-block;
-  font-size: 0.72rem;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  padding: 4px 12px;
-  border-radius: 999px;
-  background: #fef2f2;
-  color: #b91c1c;
-  border: 1px solid #fecaca;
-  margin-bottom: 6px;
+.santa-frameless-text {
+  margin: 0 0 22px;
+  max-width: 330px;
+  font-size: 1.02rem;
+  line-height: 1.6;
+  color: rgba(255, 250, 248, 0.94);
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
 }
 
-.santa-popup-title {
-  margin: 0 0 8px;
-  font-size: 2.3rem;
-  line-height: 1.05;
-  color: #991b1b;
-}
-
-.santa-popup-text {
-  margin: 0 0 18px;
-  font-size: 0.95rem;
-  line-height: 1.55;
-  color: #4b5563;
+.santa-frameless-text strong {
+  color: #fde68a;
 }
 
 /* Driver Presentation Mode */
