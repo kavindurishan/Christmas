@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
-import { ArrowLeft, Plus, Presentation, Sparkles } from 'lucide-react';
+import { ArrowLeft, Plus, Presentation, QrCode, Sparkles } from 'lucide-react';
 import { CARD_COLORS, ORNAMENTS, SHUTTLES } from '../data/shuttles';
 import { ChristmasTree } from '../components/ChristmasTree';
 import { WishModal } from '../components/WishModal';
@@ -22,31 +22,14 @@ export function ShuttlePage() {
       navigate('/shuttle/panadura', { replace: true });
       return;
     }
-    let active = true;
     setLoading(true);
-
-    const loadShuttleWishes = () => {
-      fetch(`/api/wishes/${shuttleId}`, { cache: 'no-store' })
-        .then((res) => (res.ok ? res.json() : null))
-        .then((data) => {
-          if (!active || !data) return;
-          setWishes(data.wishes || []);
-          setLoading(false);
-        })
-        .catch(() => {
-          if (active) setLoading(false);
-        });
-    };
-
-    loadShuttleWishes();
-    const interval = setInterval(loadShuttleWishes, 4000);
-    window.addEventListener('focus', loadShuttleWishes);
-
-    return () => {
-      active = false;
-      clearInterval(interval);
-      window.removeEventListener('focus', loadShuttleWishes);
-    };
+    fetch(`/api/wishes/${shuttleId}`)
+      .then((res) => res.json())
+      .then((data) => {
+        setWishes(data.wishes || []);
+        setLoading(false);
+      })
+      .catch(() => setLoading(false));
   }, [shuttleId, navigate]);
 
   async function handleReact(wishId, type) {
@@ -84,19 +67,40 @@ export function ShuttlePage() {
     CARD_COLORS.find((c) => c.id === id)?.border || '#f5c451';
 
   return (
-    <div className="page-container">
+    <div>
       <header className="topbar">
         <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
           <Link to="/" className="btn btn-ghost">
             <ArrowLeft size={17} />
-            <span>Home</span>
+            <span>All Shuttles</span>
           </Link>
+
+          <div className="shuttle-switcher">
+            <button
+              type="button"
+              className={`switch-tab ${shuttle.id === 'panadura' ? 'active' : ''}`}
+              onClick={() => navigate('/shuttle/panadura')}
+            >
+              Panadura
+            </button>
+            <button
+              type="button"
+              className={`switch-tab ${shuttle.id === 'negombo' ? 'active' : ''}`}
+              onClick={() => navigate('/shuttle/negombo')}
+            >
+              Negombo
+            </button>
+          </div>
         </div>
 
         <div className="nav-actions">
           <Link to={`/shuttle/${shuttle.id}/present`} className="btn btn-ghost">
             <Presentation size={17} />
             <span>Driver Mode</span>
+          </Link>
+          <Link to="/qr" className="btn btn-ghost">
+            <QrCode size={17} />
+            <span>QR</span>
           </Link>
           <button
             type="button"
@@ -114,22 +118,20 @@ export function ShuttlePage() {
           <Sparkles size={14} />
           <span>{shuttle.route}</span>
         </div>
-        <h1 className="festive-font">Wishes to our Santa 🎅</h1>
-        <p>
-          <strong>{shuttle.name}</strong> — {shuttle.description}
-        </p>
+        <h1 className="festive-font">{shuttle.name} Wish Tree</h1>
+        <p>{shuttle.description}</p>
       </section>
 
       <div className="shuttle-workspace">
-        <aside className="tree-frameless">
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8, padding: '0 8px' }}>
-            <span style={{ fontWeight: 800, color: '#ffffff' }}>
-              🎄 {wishes.length} {wishes.length === 1 ? 'Ornament' : 'Ornaments'} on Tree
+        <aside className="tree-panel">
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8 }}>
+            <span style={{ fontWeight: 700, color: 'var(--gold)' }}>
+              🎄 {wishes.length} Wishes on the Tree
             </span>
             <button
               type="button"
               className="btn btn-gold"
-              style={{ padding: '7px 15px', fontSize: '0.82rem' }}
+              style={{ padding: '6px 12px', fontSize: '0.82rem' }}
               onClick={() => setShowAddModal(true)}
             >
               + Add Wish
@@ -142,9 +144,7 @@ export function ShuttlePage() {
           />
 
           <p className="tree-panel-hint">
-            {wishes.length === 0
-              ? 'This tree is empty — tap "+ Add Wish" to hang the first ornament!'
-              : 'Click any ornament on the tree to read the student\'s wish!'}
+            Tap any ornament on the tree to read the student&apos;s wish!
           </p>
         </aside>
 

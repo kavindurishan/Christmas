@@ -19,12 +19,7 @@ export function WishDetailModal({ wish, onClose, onReact }) {
         <div className="modal-header">
           <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
             <span style={{ fontSize: '1.6rem' }}>{emoji}</span>
-            <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
-              {wish.shuttleName && (
-                <span className="wish-shuttle-tag">
-                  {wish.shuttleName} Shuttle
-                </span>
-              )}
+            <div>
               <div className="wish-recipient">To: {wish.recipient}</div>
             </div>
           </div>

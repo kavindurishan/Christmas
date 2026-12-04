@@ -35,7 +35,7 @@ export function DriverPresentPage() {
     : '🎄';
 
   return (
-    <div className="page-container">
+    <div>
       <header className="topbar no-print">
         <Link to={`/shuttle/${shuttle.id}`} className="btn btn-ghost">
           <ArrowLeft size={17} />
@@ -62,11 +62,10 @@ export function DriverPresentPage() {
       </header>
 
       <section className="hero" style={{ marginBottom: 16 }}>
-        <div className="hero-badge">Wishes to our Santa • Keepsake</div>
-        <h1 className="festive-font">Wishes to our Santa 🎅</h1>
+        <div className="hero-badge">Driver Appreciation Keepsake</div>
+        <h1 className="festive-font">Thank You, {shuttle.name} Uncle!</h1>
         <p>
-          Thank you, <strong>{shuttle.name} Uncle</strong> — {wishes.length}{' '}
-          heartfelt Christmas wishes from your SLIIT students
+          {wishes.length} heartfelt Christmas wishes from your SLIIT students
         </p>
       </section>
 
