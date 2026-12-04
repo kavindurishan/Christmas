@@ -196,7 +196,7 @@ export function WishModal({ shuttle, onClose, onCreated }) {
           </div>
 
           {error && (
-            <p style={{ color: '#fca5a5', fontSize: '0.88rem', marginBottom: 12 }}>
+            <p style={{ color: '#b91c1c', fontSize: '0.88rem', fontWeight: 600, marginBottom: 12 }}>
               {error}
             </p>
           )}
