@@ -64,81 +64,76 @@ export function App() {
                 }}
               />
 
-              <div style={{ padding: '22px 24px 20px' }}>
-                {/* Header: Logo + Name + Available + Close */}
-                <div
+              <div style={{ padding: '20px 24px 20px', position: 'relative' }}>
+                <button
+                  type="button"
+                  className="icon-close"
                   style={{
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'space-between',
-                    gap: 14,
-                    marginBottom: 20,
+                    borderRadius: '50%',
+                    position: 'absolute',
+                    top: 16,
+                    right: 16,
                   }}
+                  onClick={() => setShowKrmModal(false)}
+                  aria-label="Close"
                 >
-                  <div style={{ display: 'flex', alignItems: 'center', gap: 14, flexWrap: 'wrap' }}>
-                    <div
+                  <X size={16} />
+                </button>
+
+                {/* Centered Prominent Logo (No Frame) + Name */}
+                <div style={{ textAlign: 'center', marginBottom: 20 }}>
+                  <img
+                    src="/krm-logo.jpg"
+                    alt="KRM Technologies"
+                    style={{
+                      width: 185,
+                      maxWidth: '72%',
+                      height: 'auto',
+                      margin: '2px auto 10px',
+                      display: 'block',
+                    }}
+                  />
+
+                  <div
+                    style={{
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      gap: 8,
+                      flexWrap: 'wrap',
+                    }}
+                  >
+                    <h3 style={{ margin: 0, fontSize: '1.28rem', fontWeight: 800, color: '#0f172a' }}>
+                      KRM Technologies
+                    </h3>
+                    <span
                       style={{
-                        border: '1.5px solid #38bdf8',
-                        borderRadius: 14,
-                        padding: '6px 10px',
-                        background: '#ffffff',
-                        display: 'flex',
+                        display: 'inline-flex',
                         alignItems: 'center',
-                        justifyContent: 'center',
+                        gap: 5,
+                        padding: '2px 9px',
+                        borderRadius: 999,
+                        background: '#ecfdf5',
+                        border: '1px solid #a7f3d0',
+                        color: '#047857',
+                        fontSize: '0.72rem',
+                        fontWeight: 700,
                       }}
                     >
-                      <img
-                        src="/krm-logo.jpg"
-                        alt="KRM Technologies"
-                        style={{ width: 68, height: 'auto', display: 'block' }}
+                      <span
+                        style={{
+                          width: 6,
+                          height: 6,
+                          borderRadius: '50%',
+                          background: '#10b981',
+                        }}
                       />
-                    </div>
-
-                    <div>
-                      <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
-                        <h3 style={{ margin: 0, fontSize: '1.22rem', fontWeight: 800, color: '#0f172a' }}>
-                          KRM Technologies
-                        </h3>
-                        <span
-                          style={{
-                            display: 'inline-flex',
-                            alignItems: 'center',
-                            gap: 5,
-                            padding: '2px 9px',
-                            borderRadius: 999,
-                            background: '#ecfdf5',
-                            border: '1px solid #a7f3d0',
-                            color: '#047857',
-                            fontSize: '0.72rem',
-                            fontWeight: 700,
-                          }}
-                        >
-                          <span
-                            style={{
-                              width: 6,
-                              height: 6,
-                              borderRadius: '50%',
-                              background: '#10b981',
-                            }}
-                          />
-                          Available
-                        </span>
-                      </div>
-                      <div style={{ fontSize: '0.82rem', color: '#2563eb', fontWeight: 600, marginTop: 3 }}>
-                        A Technology Division of KRM Group
-                      </div>
-                    </div>
+                      Available
+                    </span>
                   </div>
-
-                  <button
-                    type="button"
-                    className="icon-close"
-                    style={{ borderRadius: '50%', flexShrink: 0 }}
-                    onClick={() => setShowKrmModal(false)}
-                    aria-label="Close"
-                  >
-                    <X size={16} />
-                  </button>
+                  <div style={{ fontSize: '0.84rem', color: '#2563eb', fontWeight: 600, marginTop: 4 }}>
+                    A Technology Division of KRM Group
+                  </div>
                 </div>
 
                 {/* WhatsApp CTA */}
