@@ -51,6 +51,5 @@ export const CARD_COLORS = [
 
 export const RECIPIENTS = [
   'Driver Uncle',
-  'Driver & Helper',
   'Everyone in the Shuttle',
 ];
