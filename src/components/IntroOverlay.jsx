@@ -16,13 +16,6 @@ export function IntroOverlay() {
     };
   }, []);
 
-  function handleSkip() {
-    setFading(true);
-    setTimeout(() => {
-      setVisible(false);
-    }, 250);
-  }
-
   if (!visible) return null;
 
   return (
@@ -52,10 +45,6 @@ export function IntroOverlay() {
           <polyline points="19.5 9.5 17 12 19.5 14.5" />
         </svg>
       </div>
-
-      <button type="button" className="intro-skip-btn" onClick={handleSkip}>
-        Skip →
-      </button>
     </div>
   );
 }
