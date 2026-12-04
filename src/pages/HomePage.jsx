@@ -89,8 +89,15 @@ export function HomePage() {
       </div>
 
       <section className="hero" style={{ marginTop: 0 }}>
-        <h1 className="festive-font">
-          Wishes to our <span className="text-gold">Santa</span>
+        <h1 className="festive-font" style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '12px', flexWrap: 'wrap' }}>
+          <span>
+            Wishes to our <span className="text-gold">Santa</span>
+          </span>
+          <img
+            src="/santa-icon.png"
+            alt="Santa"
+            style={{ width: '0.95em', height: '0.95em', objectFit: 'contain' }}
+          />
         </h1>
         <div className="hero-subbrand">SLIIT Shuttles Christmas 2026</div>
         <p>
