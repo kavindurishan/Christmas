@@ -116,7 +116,7 @@ export function WishModal({ shuttle, onClose, onCreated }) {
             </div>
           </div>
 
-          <div className="form-group" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10 }}>
+          <div className="form-group form-row-2">
             <div>
               <label className="form-label">Your Name</label>
               <input
