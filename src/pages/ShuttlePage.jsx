@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { ArrowLeft, ChevronLeft, ChevronRight, Plus, Presentation, Sparkles } from 'lucide-react';
 import { CARD_COLORS, ORNAMENTS, SHUTTLES } from '../data/shuttles';
+import { reactToShuttleWish, subscribeShuttleWishes } from '../lib/firebase';
 import { ChristmasTree } from '../components/ChristmasTree';
 import { WishModal } from '../components/WishModal';
 import { WishDetailModal } from '../components/WishDetailModal';
@@ -23,35 +24,24 @@ export function ShuttlePage() {
   useEffect(() => {
     if (!SHUTTLES[shuttleId]) {
       navigate('/shuttle/panadura', { replace: true });
-      return;
+      return undefined;
     }
     setCurrentPage(0);
     setLoading(true);
-    fetch(`/api/wishes/${shuttleId}`)
-      .then((res) => res.json())
-      .then((data) => {
-        setWishes(data.wishes || []);
+    const unsubscribe = subscribeShuttleWishes(
+      shuttleId,
+      (list) => {
+        setWishes(list);
         setLoading(false);
-      })
-      .catch(() => setLoading(false));
+      },
+      () => setLoading(false)
+    );
+    return () => unsubscribe();
   }, [shuttleId, navigate]);
 
   async function handleReact(wishId, type) {
     try {
-      const res = await fetch(`/api/wishes/${shuttle.id}/${wishId}/react`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ type }),
-      });
-      const data = await res.json();
-      if (res.ok && data.wish) {
-        setWishes((prev) =>
-          prev.map((w) => (w.id === wishId ? data.wish : w))
-        );
-        if (selectedWish?.id === wishId) {
-          setSelectedWish(data.wish);
-        }
-      }
+      await reactToShuttleWish(wishId, type);
     } catch {
       // ignore transient error
     }
@@ -301,7 +291,9 @@ export function ShuttlePage() {
           shuttle={shuttle}
           onClose={() => setShowAddModal(false)}
           onCreated={(newWish) => {
-            setWishes((prev) => [newWish, ...prev]);
+            setWishes((prev) =>
+              prev.some((w) => w.id === newWish.id) ? prev : [newWish, ...prev]
+            );
             setCurrentPage(0);
           }}
         />
@@ -309,7 +301,7 @@ export function ShuttlePage() {
 
       {selectedWish && (
         <WishDetailModal
-          wish={selectedWish}
+          wish={wishes.find((w) => w.id === selectedWish.id) || selectedWish}
           onClose={() => setSelectedWish(null)}
           onReact={handleReact}
         />

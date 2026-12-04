@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft, ChevronLeft, ChevronRight, Printer } from 'lucide-react';
 import { CARD_COLORS, ORNAMENTS, SHUTTLES } from '../data/shuttles';
+import { subscribeShuttleWishes } from '../lib/firebase';
 
 export function DriverPresentPage() {
   const { shuttleId } = useParams();
@@ -24,13 +25,11 @@ export function DriverPresentPage() {
   }, [index, wishes.length]);
 
   useEffect(() => {
-    fetch(`/api/wishes/${shuttle.id}`)
-      .then((res) => res.json())
-      .then((data) => {
-        setWishes(data.wishes || []);
-        setIndex(0);
-      })
-      .catch(() => {});
+    setIndex(0);
+    const unsubscribe = subscribeShuttleWishes(shuttle.id, (list) => {
+      setWishes(list);
+    });
+    return () => unsubscribe();
   }, [shuttle.id]);
 
   const handlePrev = () => {

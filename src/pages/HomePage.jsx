@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { SHUTTLES } from '../data/shuttles';
+import { subscribeAllShuttlesSummary } from '../lib/firebase';
 
 function getChristmasCountdownParts() {
   const now = new Date();
@@ -31,25 +32,11 @@ export function HomePage() {
   }, []);
 
   useEffect(() => {
-    fetch('/api/shuttles', { cache: 'no-store' })
-      .then((res) => res.json())
-      .then((data) => {
-        setCounts({
-          panadura: data?.panadura?.count ?? 0,
-          negombo: data?.negombo?.count ?? 0,
-        });
-      })
-      .catch(() => {});
-
-    Promise.all([
-      fetch('/api/wishes/panadura', { cache: 'no-store' }).then((r) => r.json()).catch(() => null),
-      fetch('/api/wishes/negombo', { cache: 'no-store' }).then((r) => r.json()).catch(() => null),
-    ]).then(([pan, neg]) => {
-      setPreviews({
-        panadura: pan?.wishes?.[0] || null,
-        negombo: neg?.wishes?.[0] || null,
-      });
+    const unsubscribe = subscribeAllShuttlesSummary(({ counts: nextCounts, previews: nextPreviews }) => {
+      setCounts(nextCounts);
+      setPreviews(nextPreviews);
     });
+    return () => unsubscribe();
   }, []);
 
   const shuttleList = [SHUTTLES.panadura, SHUTTLES.negombo];

@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { X, Send } from 'lucide-react';
 import confetti from 'canvas-confetti';
 import { CARD_COLORS, ORNAMENTS, RECIPIENTS } from '../data/shuttles';
+import { addShuttleWish } from '../lib/firebase';
 
 export function WishModal({ shuttle, onClose, onCreated }) {
   const [recipient, setRecipient] = useState(RECIPIENTS[0]);
@@ -24,25 +25,15 @@ export function WishModal({ shuttle, onClose, onCreated }) {
 
     setSubmitting(true);
     try {
-      const res = await fetch(`/api/wishes/${shuttle.id}`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          author,
-          isAnonymous: false,
-          batch,
-          recipient,
-          message,
-          ornament,
-          color,
-        }),
+      const createdWish = await addShuttleWish(shuttle.id, {
+        author,
+        isAnonymous: false,
+        batch,
+        recipient,
+        message,
+        ornament,
+        color,
       });
-      const data = await res.json();
-      if (!res.ok) {
-        setError(data.error || 'Could not post wish.');
-        setSubmitting(false);
-        return;
-      }
 
       confetti({
         particleCount: 70,
@@ -51,11 +42,11 @@ export function WishModal({ shuttle, onClose, onCreated }) {
         colors: ['#f5c451', '#d64545', '#34d399', '#ffffff'],
       });
 
-      onCreated(data.wish);
-      setSubmittedWish(data.wish);
+      onCreated(createdWish);
+      setSubmittedWish(createdWish);
       setSubmitting(false);
-    } catch {
-      setError('Network error. Please try again.');
+    } catch (err) {
+      setError(err?.message || 'Could not post wish. Please try again.');
       setSubmitting(false);
     }
   }
