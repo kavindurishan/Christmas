@@ -187,7 +187,7 @@ export function ShuttlePage() {
             </div>
           ) : (
             <>
-              <div className="wishes-list">
+              <div className={`wishes-list ${totalPages > 1 ? 'has-pagination' : ''}`}>
                 {visibleWishes.map((wish) => {
                   const theme = getCardTheme(wish.color);
                   const initial = (wish.author || 'A').trim().charAt(0).toUpperCase();
