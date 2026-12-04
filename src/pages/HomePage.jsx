@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Bus, QrCode, Sparkles, TreePine, ArrowRight } from 'lucide-react';
+import { Bus, Sparkles, TreePine, ArrowRight } from 'lucide-react';
 import { SHUTTLES } from '../data/shuttles';
 
 export function HomePage() {
@@ -26,12 +26,6 @@ export function HomePage() {
         <div className="brand-pill">
           <Bus size={16} />
           <span>SLIIT Shuttles • Wishes to our Santa</span>
-        </div>
-        <div className="nav-actions">
-          <Link to="/qr" className="btn btn-ghost">
-            <QrCode size={17} />
-            <span>QR Posters</span>
-          </Link>
         </div>
       </header>
 
@@ -81,20 +75,6 @@ export function HomePage() {
             </div>
           </Link>
         ))}
-      </section>
-
-      <section className="qr-promo-card">
-        <div>
-          <h3>Want students on the bus to scan &amp; wish?</h3>
-          <p>
-            Generate printable QR Code posters for the Panadura &amp; Negombo
-            shuttles to stick inside the buses.
-          </p>
-        </div>
-        <Link to="/qr" className="btn btn-primary">
-          <QrCode size={18} />
-          <span>Get Printable QR Posters</span>
-        </Link>
       </section>
     </div>
   );

@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
-import { ArrowLeft, Plus, Presentation, QrCode, Sparkles } from 'lucide-react';
+import { ArrowLeft, Plus, Presentation, Sparkles } from 'lucide-react';
 import { CARD_COLORS, ORNAMENTS, SHUTTLES } from '../data/shuttles';
 import { ChristmasTree } from '../components/ChristmasTree';
 import { WishModal } from '../components/WishModal';
@@ -97,10 +97,6 @@ export function ShuttlePage() {
           <Link to={`/shuttle/${shuttle.id}/present`} className="btn btn-ghost">
             <Presentation size={17} />
             <span>Driver Mode</span>
-          </Link>
-          <Link to="/qr" className="btn btn-ghost">
-            <QrCode size={17} />
-            <span>QR</span>
           </Link>
           <button
             type="button"
