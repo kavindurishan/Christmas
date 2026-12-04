@@ -123,13 +123,13 @@ export function ShuttlePage() {
       <div className="shuttle-workspace">
         <aside className="tree-frameless">
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8, padding: '0 8px' }}>
-            <span style={{ fontWeight: 800, color: 'var(--gold)' }}>
-              🎄 {wishes.length} Wishes on the Tree
+            <span style={{ fontWeight: 800, color: '#ffffff' }}>
+              🎄 {wishes.length} {wishes.length === 1 ? 'Ornament' : 'Ornaments'} on Tree
             </span>
             <button
               type="button"
-              className="btn btn-gold"
-              style={{ padding: '6px 12px', fontSize: '0.82rem' }}
+              className="btn btn-white"
+              style={{ padding: '6px 14px', fontSize: '0.82rem' }}
               onClick={() => setShowAddModal(true)}
             >
               + Add Wish
@@ -142,7 +142,9 @@ export function ShuttlePage() {
           />
 
           <p className="tree-panel-hint">
-            Tap any wish tag on the tree to read the student&apos;s wish!
+            {wishes.length === 0
+              ? 'This tree is empty — tap "+ Add Wish" to hang the first ornament!'
+              : 'Click any ornament on the tree to read the student\'s wish!'}
           </p>
         </aside>
 
