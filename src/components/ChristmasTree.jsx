@@ -14,7 +14,7 @@ function getHalfWidthAtY(y) {
 function buildSlotsForRadius(count, radius) {
   const slots = [];
   const minSpacing = radius * 2.35;
-  const rowStep = Math.max(radius * 2.5, 22);
+  const rowStep = Math.max(radius * 2.5, 14);
   let y = 114;
 
   while (slots.length < count && y <= 360) {
@@ -88,9 +88,22 @@ const FAIRY_LIGHTS = [
   { x: 292, y: 346, color: '#fda4af', delay: '0.2s' },
 ];
 
+function getTimestamp(value) {
+  if (!value) return 0;
+  if (typeof value?.toMillis === 'function') return value.toMillis();
+  const time = new Date(value).getTime();
+  return Number.isNaN(time) ? 0 : time;
+}
+
 export function ChristmasTree({ wishes, onSelectWish }) {
-  const { slots, radius, fontSize, strokeWidth } = getTreeLayout(wishes.length);
-  const displayed = wishes.slice(0, slots.length);
+  const orderedWishes = [...wishes].sort((a, b) => {
+    const diff = getTimestamp(a.createdAt) - getTimestamp(b.createdAt);
+    if (diff !== 0) return diff;
+    return String(a.id || '').localeCompare(String(b.id || ''));
+  });
+
+  const { slots, radius, fontSize, strokeWidth } = getTreeLayout(orderedWishes.length);
+  const displayed = orderedWishes.slice(0, slots.length);
 
   const getEmoji = (ornamentId) =>
     ORNAMENTS.find((o) => o.id === ornamentId)?.emoji || '🎄';
